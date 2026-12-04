@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>Kalle Box V3.0 – Container, GPS & SK-Transport</title>
+  <title>Kalle Box V3.1 – Container, Abholung & SK-Transport</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { width: 100%; margin: 0; padding: 0; background: #f1f5f9; color: #0f172a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
@@ -14,16 +14,35 @@
     .head p { margin: 6px 0 0; font-size: 13.5px; color: #cbd5e1; }
     .body { padding: 18px; }
 
-    .mode-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+    .mode-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 16px; }
     .mode-btn { padding: 13px 8px; border: 2px solid #cbd5e1; border-radius: 10px; background: #f8fafc; font-weight: bold; font-size: 14px; cursor: pointer; text-align: center; transition: 0.15s; }
     .mode-btn.active { border-color: #0f172a; background: #0f172a; color: #fff; }
     .mode-btn.intern.active { border-color: #1d4ed8; background: #1d4ed8; color: #fff; }
+
+    /* Sub-Umschalter Container Stellen vs. Container Holen */
+    .sub-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; background: #f1f5f9; padding: 5px; border-radius: 11px; border: 1px solid #cbd5e1; }
+    .sub-btn { padding: 12px 8px; border: none; border-radius: 8px; background: transparent; font-weight: bold; font-size: 14.5px; cursor: pointer; color: #334155; transition: 0.15s; }
+    .sub-btn.active-stellen { background: #16a34a; color: #fff; box-shadow: 0 2px 6px rgba(22,163,74,0.25); }
+    .sub-btn.active-holen { background: #dc2626; color: #fff; box-shadow: 0 2px 6px rgba(220,38,38,0.25); }
 
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
     .full { grid-column: 1 / -1; }
     label { display: block; font-size: 14px; font-weight: bold; color: #334155; margin-bottom: 6px; }
     input, select, textarea { width: 100%; padding: 13px 12px; border: 1.5px solid #cbd5e1; border-radius: 9px; font-size: 16px; background: #fff; color: #0f172a; }
     input:focus, select:focus, textarea:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+
+    /* Container-Liste zur Abholung */
+    .cont-card { border: 2px solid #cbd5e1; border-radius: 10px; padding: 12px 14px; margin-bottom: 8px; cursor: pointer; background: #fff; transition: 0.15s; }
+    .cont-card.selected { border-color: #dc2626; background: #fef2f2; }
+    .cont-card-top { display: flex; justify-content: space-between; align-items: center; font-weight: bold; font-size: 15px; margin-bottom: 4px; }
+    .cont-badge { font-size: 12px; padding: 3px 8px; border-radius: 999px; background: #dcfce7; color: #166534; }
+    .cont-badge.warn { background: #fef08a; color: #854d0e; }
+
+    /* Unterschriftsfeld */
+    .sig-wrap { border: 2px solid #94a3b8; border-radius: 10px; background: #fff; overflow: hidden; touch-action: none; }
+    canvas#sig-canvas { width: 100%; height: 160px; display: block; cursor: crosshair; }
+    .sig-bar { background: #f8fafc; border-top: 1px solid #cbd5e1; padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: #475569; }
+    .sig-clear { background: #e2e8f0; border: none; border-radius: 6px; padding: 5px 10px; font-weight: bold; cursor: pointer; color: #0f172a; }
 
     /* 2-Stufen-Tourlogik Buttons */
     .tour-start-btn { width: 100%; background: #16a34a; color: #fff; border: none; border-radius: 12px; padding: 18px 14px; font-size: 17px; font-weight: bold; cursor: pointer; text-align: center; box-shadow: 0 4px 12px rgba(22,163,74,0.28); margin-bottom: 14px; transition: 0.15s; }
@@ -38,16 +57,13 @@
     .tour-end-btn:hover { background: #c2410c; }
     .tour-end-btn:disabled { background: #94a3b8; box-shadow: none; cursor: not-allowed; }
 
-    /* 3x3 Material-Schnellwahl */
     .mat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
     .kb-mat-btn { padding: 12px 4px; font-weight: bold; font-size: 13.5px; border-radius: 8px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; cursor: pointer; transition: 0.12s; }
     .kb-mat-btn.active { background: #1b2a4a; color: #fff; border-color: #1b2a4a; }
 
     .fav-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .fav-chip { background: #e2e8f0; border: none; border-radius: 999px; padding: 6px 11px; font-size: 12.5px; font-weight: bold; color: #1e293b; cursor: pointer; }
-    .fav-chip:hover { background: #cbd5e1; }
 
-    /* Füllstand 10er-Schritte */
     .fill-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
     .fill-btn { padding: 11px 2px; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #f8fafc; font-weight: bold; font-size: 13.5px; cursor: pointer; text-align: center; }
     .fill-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
@@ -67,6 +83,8 @@
     .submit-btn { width: 100%; background: #16a34a; color: #fff; border: none; padding: 17px; border-radius: 11px; font-size: 17px; font-weight: bold; cursor: pointer; }
     .submit-btn:hover { background: #15803d; }
     .submit-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+    .abhol-btn { background: #dc2626; }
+    .abhol-btn:hover { background: #b91c1c; }
 
     .hidden { display: none !important; }
     .success-box { padding: 30px 20px; text-align: center; }
@@ -82,7 +100,7 @@
 <body>
   <div class="box">
     <div class="head">
-      <h1>🚛 Kalle Box V3.0 · Container, GPS & Transport</h1>
+      <h1>🚛 Kalle Box V3.1 · Container, Abholung & Transport</h1>
       <p>SK Erd- und Tiefbau GmbH · Pegau · Dispo: 0177 / 27 79 572</p>
     </div>
 
@@ -93,7 +111,92 @@
         <div id="tab-intern" class="mode-btn intern" onclick="setModus('intern')">🚛 SK-Intern</div>
       </div>
 
-      <!-- BEREICH 1 & 2: EXTERNE KUNDENBESTELLUNG -->
+      <!-- SUB-UMSCHALTER BEI CONTAINER: STELLEN VS. HOLEN -->
+      <div id="cont-sub-tabs" class="sub-tabs">
+        <button type="button" id="sub-stellen" class="sub-btn active-stellen" onclick="setContSubModus('stellen')">🟢 Container stellen / bestellen</button>
+        <button type="button" id="sub-holen" class="sub-btn" onclick="setContSubModus('holen')">🔴 Container holen (Quittung)</button>
+      </div>
+
+      <!-- BEREICH A: CONTAINER HOLEN (AUSWAHL, WAS IST DRAUF, UNTERSCHRIFT) -->
+      <div id="abholen-wrap" class="hidden">
+        <div class="info-box" style="background:#fef2f2; border-color:#fecaca; color:#7f1d1d;">
+          <b>🔴 Container abholen & Folgelieferschein erstellen:</b> Gestellten Container auswählen, Inhalt prüfen/anpassen und vom Bauherrn unterschreiben lassen. Stellzeit & Standmiete werden automatisch berechnet.
+        </div>
+
+        <label>1. Gestellten Container auswählen *</label>
+        <div id="aktive-container-liste" style="margin-bottom:14px;">
+          <div style="padding:14px; text-align:center; color:#64748b; background:#f8fafc; border-radius:9px;">⏳ Lade aktive Container aus Kalle_Box_Log...</div>
+        </div>
+
+        <div id="abhol-form-details" class="hidden">
+          <div class="price-card" style="background:#fffbeb; border-color:#fcd34d;">
+            <div>
+              <div class="price-title" style="color:#92400e;">Ausgewählter Container & Stellzeit</div>
+              <div class="price-val" id="abh-titel-info" style="font-size:17px;">–</div>
+              <div class="price-sub" id="abh-stellzeit-info">–</div>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="full">
+              <label>2. Was ist drauf? (Inhalt / Abfallart bestätigen oder ändern) *</label>
+              <select id="abh-material">
+                <option value="Reiner Bauschutt (Ziegel, Beton, Fliesen – AVV 170107)">Reiner Bauschutt (Pauschalpreis)</option>
+                <option value="Erdaushub / Boden / Lehm (AVV 170504)">Erdaushub / Boden / Lehm (Pauschalpreis)</option>
+                <option value="Gemischte Bau- und Abbruchabfälle (AVV 170904)">Gemischte Bau- und Abbruchabfälle (nach Gewicht)</option>
+                <option value="Sperrmüll (sortierfähig)">Sperrmüll sortierfähig (nach Gewicht)</option>
+                <option value="Gips / Gasbeton rein sortiert (AVV 170802)">Gips / Gasbeton rein sortiert (nach Gewicht)</option>
+                <option value="Holz / Holzwerkstoffe Kat. A II - A III">Altholz Kat. A II – A III (nach Gewicht)</option>
+                <option value="Kompostierbare Abfälle / Grünschnitt">Grünschnitt / Gartenabfälle (nach Gewicht)</option>
+                <option value="Wurzelholz / Baumstümpfe">Wurzelholz / Baumstümpfe (nach Gewicht)</option>
+                <option value="Dachbahnen bitumenhaltig teerfrei">Dachbahnen teerfrei (nach Gewicht)</option>
+              </select>
+            </div>
+
+            <div>
+              <label>3. Fahrer *</label>
+              <select id="abh-fahrer">
+                <option value="Tilo Keller">Tilo Keller</option>
+                <option value="Philipp Sturm">Philipp Sturm</option>
+                <option value="Frank Geißler">Frank Geißler</option>
+                <option value="Jürgen Gerhardt">Jürgen Gerhardt</option>
+                <option value="Thomas Schreiber">Thomas Schreiber</option>
+                <option value="Sebastian">Sebastian</option>
+              </select>
+            </div>
+
+            <div>
+              <label>4. Gewicht in Tonnen (optional, falls gewogen)</label>
+              <input type="number" id="abh-gewicht" step="0.1" placeholder="z. B. 3.2 (leer = Pauschale)">
+            </div>
+
+            <div>
+              <label>E-Mail Kunde für Folgelieferschein (optional)</label>
+              <input type="email" id="abh-email" placeholder="kunde@beispiel.de">
+            </div>
+
+            <div>
+              <label>Bemerkung / Deponie / Fehlwurf (optional)</label>
+              <input type="text" id="abh-bemerkung" placeholder="z. B. Sortenrein beladen, abgeholt">
+            </div>
+
+            <div class="full">
+              <label>5. Unterschrift Auftraggeber / Bauherr (Quittung Abholung) *</label>
+              <div class="sig-wrap">
+                <canvas id="sig-canvas"></canvas>
+                <div class="sig-bar">
+                  <span>✍️ Bitte hier mit dem Finger unterschreiben</span>
+                  <button type="button" class="sig-clear" onclick="clearSignature()">🗑️ Löschen</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button id="btn-abholen" class="submit-btn abhol-btn" onclick="abholungAbsenden()">✅ Container geholt quittieren & Folgelieferschein erstellen</button>
+        </div>
+      </div>
+
+      <!-- BEREICH 1 & 2: EXTERNE KUNDENBESTELLUNG / CONTAINER STELLEN -->
       <div id="extern-wrap">
         <div class="grid">
           <div id="wrap-material-cont">
@@ -167,8 +270,8 @@
             </select>
           </div>
           <div>
-            <label>Name / Firma *</label>
-            <input type="text" id="kunde-name" placeholder="Max Mustermann">
+            <label>Name / Firma / Projekt (z. B. 26-077) *</label>
+            <input type="text" id="kunde-name" placeholder="Max Mustermann / 26-077">
           </div>
           <div>
             <label>Telefon für Rückfragen / Fahrer *</label>
@@ -180,7 +283,7 @@
           </div>
           <div>
             <label>Lieferstraße & Hausnummer *</label>
-            <input type="text" id="strasse" placeholder="Musterstraße 12">
+            <input type="text" id="strasse" placeholder="Zeitzer Straße 34">
           </div>
           <div>
             <label>PLZ & Ort (Umkreis 15 km Pegau) *</label>
@@ -206,13 +309,11 @@
           </label>
         </div>
 
-        <button id="btn-senden" class="submit-btn" onclick="bestellungAbsenden()">✅ Verbindlich bestellen</button>
+        <button id="btn-senden" class="submit-btn" onclick="bestellungAbsenden()">✅ Verbindlich bestellen / Container stellen</button>
       </div>
 
       <!-- BEREICH 3: SK-INTERN 2-BUTTON-TOURLOGIK & MATERIAL-SCHNELLWAHL -->
       <div id="intern-wrap" class="hidden">
-
-        <!-- GEPLANTE TOUREN AUS KALENDER "TRANSPORT" -->
         <div id="geplante-touren-box" class="info-box hidden" style="background:#fefce8; border-color:#fde047; color:#713f12;">
           <label style="color:#713f12; margin-bottom:4px;">📅 Heutige geplante Tour aus Kalender „Transport“ übernehmen:</label>
           <select id="int-geplante-tour" onchange="uebernehmeGeplanteTour(this.value)" style="border-color:#eab308;">
@@ -220,13 +321,11 @@
           </select>
         </div>
 
-        <!-- STUFE 1 GANZ OBEN: LADEN / START -->
         <button type="button" id="btn-tour-laden" class="tour-start-btn" onclick="tourStartenLaden()">
           🚛 LADEN / START
           <span id="gps-laden-info" class="tour-status-sub">1. Tippen beim Beladen / Abfahrt → erfasst Start-GPS & Uhrzeit</span>
         </button>
 
-        <!-- AKTIVE TOUR-ANSICHT -->
         <div id="tour-aktiv-banner" class="tour-banner hidden">
           <div class="tour-banner-text">
             <b>🟡 TOUR LÄUFT (Vorgang offen):</b><br>
@@ -235,7 +334,6 @@
           <button type="button" class="tour-reset-btn" onclick="tourZuruecksetzen()">✖ Neu</button>
         </div>
 
-        <!-- 3x3 MATERIAL-SCHNELLWAHL (Beton, Asphalt, Schotter/RC, Kies, Sand, Frostschutz, Aushub, Bauschutt, Maschine) -->
         <div style="margin-bottom: 14px;">
           <label>Material / Ladung auswählen (1-Klick):</label>
           <div id="kb-mat-buttons" class="mat-grid">
@@ -252,7 +350,6 @@
           <input id="int-material" type="text" value="Frostschutz 0/32" oninput="berechneFuellstand(); speichereTourEntwurf()" placeholder="Oder eigenes Material / Maschine eingeben...">
         </div>
 
-        <!-- DIREKTE MENGE & EINHEIT (m³, t, Stk) -->
         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:14px;">
           <div>
             <label>Menge (m³ / t / Stk)</label>
@@ -268,7 +365,6 @@
           </div>
         </div>
 
-        <!-- MITTE: MASKE ZUR KONTROLLE -->
         <div class="grid">
           <div class="full">
             <label>1. Bauprojekt / Kostenträger (oder automatische GPS-Erkennung)</label>
@@ -394,7 +490,6 @@
           </div>
         </div>
 
-        <!-- STUFE 2 GANZ UNTEN: ANKOMMEN / ENTLADEN -->
         <button id="btn-intern" class="tour-end-btn" onclick="tourBeendenUndLieferscheinErstellen()">
           🏁 ANKOMMEN / ENTLADEN & LIEFERSCHEIN ERSTELLEN
           <span id="gps-kippen-info" class="tour-status-sub">2. Erfasst Ziel-GPS & Ankunftszeit und bucht Ist-Kosten aufs Projekt</span>
@@ -413,6 +508,11 @@
     const API_URL = "https://script.google.com/macros/s/AKfycbzSI9HU8_1n223oiKVgtN0FiqwUJK-7XTvnmxOop2w7ZRJ_3NX5gorzP1iI3zyMCTE6/exec";
 
     let MODUS = 'container';
+    let CONT_SUB_MODUS = 'stellen';
+    let AKTIVE_CONTAINER = [];
+    let GEWAEHLTER_CONTAINER = null;
+    let SIG_HAS_DRAWN = false;
+
     let FUELL_PROZENT = 100;
     let FOTO_DATA_URL = '';
     let GPS_STATE = { laden: null, kippen: null };
@@ -457,6 +557,180 @@
     morgen.setDate(morgen.getDate() + 1);
     document.getElementById('wunsch-datum').value = morgen.toISOString().split('T')[0];
 
+    // ========================================================================
+    // CONTAINER HOLEN (LISTE, AUSWAHL, UNTERSCHRIFT, FOLGELIEFERSCHEIN)
+    // ========================================================================
+    function setContSubModus(sub) {
+      CONT_SUB_MODUS = sub;
+      document.getElementById('sub-stellen').className = 'sub-btn' + (sub === 'stellen' ? ' active-stellen' : '');
+      document.getElementById('sub-holen').className = 'sub-btn' + (sub === 'holen' ? ' active-holen' : '');
+      document.getElementById('extern-wrap').classList.toggle('hidden', sub !== 'stellen');
+      document.getElementById('abholen-wrap').classList.toggle('hidden', sub !== 'holen');
+
+      if (sub === 'holen') {
+        ladeAktiveContainerListe();
+        setTimeout(initSignaturePad, 50);
+      }
+    }
+
+    function ladeAktiveContainerListe() {
+      const box = document.getElementById('aktive-container-liste');
+      box.innerHTML = '<div style="padding:14px; text-align:center; color:#64748b; background:#f8fafc; border-radius:9px;">⏳ Lade aktive Container...</div>';
+
+      fetch(API_URL + '?mode=list')
+        .then(r => r.json())
+        .then(data => {
+          AKTIVE_CONTAINER = (data && data.items) ? data.items : [];
+          if (AKTIVE_CONTAINER.length === 0) {
+            box.innerHTML = '<div style="padding:14px; text-align:center; color:#166534; background:#f0fdf4; border:1px solid #86efac; border-radius:9px;">✅ Aktuell sind keine offenen Container zur Abholung eingetragen.</div>';
+            document.getElementById('abhol-form-details').classList.add('hidden');
+            return;
+          }
+          box.innerHTML = '';
+          AKTIVE_CONTAINER.forEach((item, idx) => {
+            const card = document.createElement('div');
+            card.className = 'cont-card';
+            card.id = 'cont-card-' + idx;
+            const warn = item.tage > 5;
+            card.innerHTML =
+              '<div class="cont-card-top">' +
+                '<span>📦 ' + item.boxId + ' · ' + item.groesse + '</span>' +
+                '<span class="cont-badge' + (warn ? ' warn' : '') + '">' + item.tage + ' Tage Stellzeit</span>' +
+              '</div>' +
+              '<div style="font-size:14px; color:#0f172a; margin-bottom:2px;"><b>' + item.baustelle + '</b></div>' +
+              '<div style="font-size:12.5px; color:#475569;">Gestellt am ' + item.datum + ' · Inhalt: ' + item.material + ' (' + item.fahrzeug + ')</div>';
+            card.onclick = () => waehleContainerFuerAbholung(idx);
+            box.appendChild(card);
+          });
+        })
+        .catch(() => {
+          box.innerHTML = '<div style="padding:14px; color:#991b1b; background:#fef2f2; border-radius:9px;">⚠️ Fehler beim Laden der Containerliste.</div>';
+        });
+    }
+
+    function waehleContainerFuerAbholung(idx) {
+      GEWAEHLTER_CONTAINER = AKTIVE_CONTAINER[idx];
+      document.querySelectorAll('.cont-card').forEach((el, i) => {
+        el.classList.toggle('selected', i === idx);
+      });
+
+      document.getElementById('abhol-form-details').classList.remove('hidden');
+      document.getElementById('abh-titel-info').innerText =
+        GEWAEHLTER_CONTAINER.boxId + ' · ' + GEWAEHLTER_CONTAINER.groesse + ' (' + GEWAEHLTER_CONTAINER.baustelle + ')';
+
+      const mieteTage = Math.max(0, GEWAEHLTER_CONTAINER.tage - 5);
+      const mieteTxt = mieteTage > 0
+        ? (' · ⚠️ +' + mieteTage + ' Tage Standmiete (' + (mieteTage * 3.5).toFixed(2).replace('.', ',') + ' € netto)')
+        : ' · ✔ Standzeitfrei (≤ 5 Tage)';
+      document.getElementById('abh-stellzeit-info').innerText =
+        'Gestellt am ' + GEWAEHLTER_CONTAINER.datum + ' (' + GEWAEHLTER_CONTAINER.tage + ' Tage)' + mieteTxt;
+
+      // Material im Dropdown passend vorwählen
+      const matSel = document.getElementById('abh-material');
+      const altMat = String(GEWAEHLTER_CONTAINER.material || '').toLowerCase();
+      for (let i = 0; i < matSel.options.length; i++) {
+        if (matSel.options[i].value.toLowerCase().indexOf(altMat.split(' ')[0]) !== -1) {
+          matSel.selectedIndex = i;
+          break;
+        }
+      }
+      initSignaturePad();
+    }
+
+    function initSignaturePad() {
+      const canvas = document.getElementById('sig-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width > 0) {
+        canvas.width = rect.width;
+        canvas.height = 160;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#0f172a';
+      SIG_HAS_DRAWN = false;
+
+      let drawing = false;
+      const getPos = (e) => {
+        const r = canvas.getBoundingClientRect();
+        const t = e.touches ? e.touches[0] : e;
+        return { x: t.clientX - r.left, y: t.clientY - r.top };
+      };
+
+      canvas.onpointerdown = (e) => {
+        drawing = true;
+        SIG_HAS_DRAWN = true;
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      };
+      canvas.onpointermove = (e) => {
+        if (!drawing) return;
+        const p = getPos(e);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      };
+      canvas.onpointerup = () => { drawing = false; };
+      canvas.onpointerleave = () => { drawing = false; };
+    }
+
+    function clearSignature() {
+      const canvas = document.getElementById('sig-canvas');
+      if (!canvas) return;
+      canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+      SIG_HAS_DRAWN = false;
+    }
+
+    function abholungAbsenden() {
+      if (!GEWAEHLTER_CONTAINER) {
+        alert('Bitte zuerst einen Container aus der Liste auswählen.');
+        return;
+      }
+      if (!SIG_HAS_DRAWN) {
+        alert('Bitte lassen Sie die Abholung vom Bauherrn / Kunden unterschreiben.');
+        return;
+      }
+
+      const canvas = document.getElementById('sig-canvas');
+      const sigDataUrl = canvas.toDataURL('image/png');
+
+      const payload = {
+        action: 'abholung',
+        rowIndex: GEWAEHLTER_CONTAINER.rowIndex,
+        boxId: GEWAEHLTER_CONTAINER.boxId,
+        material: document.getElementById('abh-material').value,
+        fahrer: document.getElementById('abh-fahrer').value,
+        gewichtTo: document.getElementById('abh-gewicht').value,
+        email: document.getElementById('abh-email').value.trim(),
+        bemerkung: document.getElementById('abh-bemerkung').value.trim(),
+        sigKunde: sigDataUrl
+      };
+
+      const btn = document.getElementById('btn-abholen');
+      btn.disabled = true;
+      btn.innerText = '⏳ Folgelieferschein wird erstellt & verbucht...';
+
+      sendeAnBackend(payload)
+        .then(res => {
+          if (!res || !res.ok) throw new Error((res && res.error) || 'Unbekannter Fehler');
+          document.getElementById('form-wrap').classList.add('hidden');
+          document.getElementById('success-wrap').classList.remove('hidden');
+          document.getElementById('success-text').innerHTML =
+            'Container <b>' + res.boxId + '</b> wurde als abgeholt quittiert!<br>' +
+            'Stellzeit & Entsorgung wurden berechnet und an die Abrechnung übergeben.<br><br>' +
+            (res.pdfUrl ? ('<a href="' + res.pdfUrl + '" target="_blank" style="color:#1d4ed8; font-weight:bold;">📄 Unterschriebenen Folgelieferschein (PDF) öffnen</a>') : '');
+        })
+        .catch(err => {
+          alert('Fehler beim Quittieren: ' + err.message);
+          btn.disabled = false;
+          btn.innerText = '✅ Container geholt quittieren & Folgelieferschein erstellen';
+        });
+    }
+
+    // ========================================================================
+    // BESTEHENDE SK-INTERN & BESTELL-FUNKTIONEN
+    // ========================================================================
     function selectMaterial(matName, btnEl) {
       document.getElementById('int-material').value = matName;
       document.querySelectorAll('.kb-mat-btn').forEach(btn => btn.classList.remove('active'));
@@ -641,7 +915,6 @@
       speichereTourEntwurf();
     }
 
-    // STUFE 1: LADEN / START
     function tourStartenLaden() {
       const infoEl = document.getElementById('gps-laden-info');
       infoEl.innerText = '⏳ Start-GPS & Uhrzeit werden erfasst...';
@@ -765,19 +1038,26 @@
       document.getElementById('tab-schuett').classList.toggle('active', m === 'schuettgut');
       document.getElementById('tab-intern').classList.toggle('active', m === 'intern');
 
-      document.getElementById('extern-wrap').classList.toggle('hidden', m === 'intern');
+      document.getElementById('cont-sub-tabs').classList.toggle('hidden', m !== 'container');
       document.getElementById('intern-wrap').classList.toggle('hidden', m !== 'intern');
 
-      if (m === 'intern') {
+      if (m === 'container') {
+        setContSubModus(CONT_SUB_MODUS);
+        berechneLive();
+      } else if (m === 'schuettgut') {
+        document.getElementById('abholen-wrap').classList.add('hidden');
+        document.getElementById('extern-wrap').classList.remove('hidden');
+        document.getElementById('wrap-material-cont').classList.add('hidden');
+        document.getElementById('wrap-groesse').classList.add('hidden');
+        document.getElementById('merkblatt-hinweis').classList.add('hidden');
+        document.getElementById('wrap-material-schuett').classList.remove('hidden');
+        document.getElementById('wrap-tonnen').classList.remove('hidden');
+        berechneLive();
+      } else {
+        document.getElementById('abholen-wrap').classList.add('hidden');
+        document.getElementById('extern-wrap').classList.add('hidden');
         berechneFuellstand();
         berechneInternLive();
-      } else {
-        document.getElementById('wrap-material-cont').classList.toggle('hidden', m !== 'container');
-        document.getElementById('wrap-groesse').classList.toggle('hidden', m !== 'container');
-        document.getElementById('merkblatt-hinweis').classList.toggle('hidden', m !== 'container');
-        document.getElementById('wrap-material-schuett').classList.toggle('hidden', m !== 'schuettgut');
-        document.getElementById('wrap-tonnen').classList.toggle('hidden', m !== 'schuettgut');
-        berechneLive();
       }
     }
 
@@ -796,6 +1076,12 @@
         document.getElementById('live-netto').innerText = fmt(netto) + ' netto · inkl. ' + to.toFixed(1).replace('.', ',') + ' to Material & 1x Kipp-Anfahrt';
         return;
       }
+
+      document.getElementById('wrap-material-cont').classList.remove('hidden');
+      document.getElementById('wrap-groesse').classList.remove('hidden');
+      document.getElementById('merkblatt-hinweis').classList.remove('hidden');
+      document.getElementById('wrap-material-schuett').classList.add('hidden');
+      document.getElementById('wrap-tonnen').classList.add('hidden');
 
       const mat = document.getElementById('mat-cont').value;
       const gr = document.getElementById('groesse').value;
@@ -876,11 +1162,10 @@
         .catch(err => {
           alert('Fehler beim Senden: ' + err.message);
           btn.disabled = false;
-          btn.innerText = '✅ Verbindlich bestellen';
+          btn.innerText = '✅ Verbindlich bestellen / Container stellen';
         });
     }
 
-    // STUFE 2 GANZ UNTEN: ANKOMMEN / ENTLADEN
     function tourBeendenUndLieferscheinErstellen() {
       const material = document.getElementById('int-material').value.trim();
       const menge = document.getElementById('int-menge').value.trim();
