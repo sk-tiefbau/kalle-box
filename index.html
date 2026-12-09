@@ -3,32 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>Kalle Box V3.1 – Container, Abholung & SK-Transport</title>
+  <title>Kalle Box V3.2 – Container, Abholung & SK-Transport</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { width: 100%; margin: 0; padding: 0; background: #f1f5f9; color: #0f172a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
     body { padding: 10px; }
     .box { width: 100%; max-width: 780px; margin: 0 auto; background: #fff; border-radius: 14px; box-shadow: 0 4px 20px rgba(15,23,42,0.08); overflow: hidden; border: 1px solid #e2e8f0; }
-    .head { background: #0f172a; color: #fff; padding: 18px 20px; border-bottom: 4px solid #f59e0b; }
-    .head h1 { margin: 0; font-size: 20px; line-height: 1.25; }
-    .head p { margin: 6px 0 0; font-size: 13.5px; color: #cbd5e1; }
-    .body { padding: 18px; }
+    .head { background: #0f172a; color: #fff; padding: 16px 18px; border-bottom: 4px solid #f59e0b; }
+    .head h1 { margin: 0; font-size: 19px; line-height: 1.25; }
+    .head p { margin: 4px 0 0; font-size: 13px; color: #cbd5e1; }
+    .body { padding: 16px; }
 
-    .mode-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 16px; }
-    .mode-btn { padding: 13px 8px; border: 2px solid #cbd5e1; border-radius: 10px; background: #f8fafc; font-weight: bold; font-size: 14px; cursor: pointer; text-align: center; transition: 0.15s; }
+    .mode-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .mode-btn { padding: 12px 6px; border: 2px solid #cbd5e1; border-radius: 10px; background: #f8fafc; font-weight: bold; font-size: 14px; cursor: pointer; text-align: center; transition: 0.15s; }
     .mode-btn.active { border-color: #0f172a; background: #0f172a; color: #fff; }
     .mode-btn.intern.active { border-color: #1d4ed8; background: #1d4ed8; color: #fff; }
 
-    /* Sub-Umschalter Container Stellen vs. Container Holen */
-    .sub-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; background: #f1f5f9; padding: 5px; border-radius: 11px; border: 1px solid #cbd5e1; }
-    .sub-btn { padding: 12px 8px; border: none; border-radius: 8px; background: transparent; font-weight: bold; font-size: 14.5px; cursor: pointer; color: #334155; transition: 0.15s; }
+    .sub-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; background: #f1f5f9; padding: 5px; border-radius: 11px; border: 1px solid #cbd5e1; }
+    .sub-btn { padding: 11px 8px; border: none; border-radius: 8px; background: transparent; font-weight: bold; font-size: 14px; cursor: pointer; color: #334155; transition: 0.15s; }
     .sub-btn.active-stellen { background: #16a34a; color: #fff; box-shadow: 0 2px 6px rgba(22,163,74,0.25); }
     .sub-btn.active-holen { background: #dc2626; color: #fff; box-shadow: 0 2px 6px rgba(220,38,38,0.25); }
 
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
     .full { grid-column: 1 / -1; }
-    label { display: block; font-size: 14px; font-weight: bold; color: #334155; margin-bottom: 6px; }
-    input, select, textarea { width: 100%; padding: 13px 12px; border: 1.5px solid #cbd5e1; border-radius: 9px; font-size: 16px; background: #fff; color: #0f172a; }
+    label { display: block; font-size: 13.5px; font-weight: bold; color: #334155; margin-bottom: 5px; }
+    input, select, textarea { width: 100%; padding: 13px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 16px; background: #fff; color: #0f172a; }
     input:focus, select:focus, textarea:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
 
     /* Container-Liste zur Abholung */
@@ -44,39 +43,53 @@
     .sig-bar { background: #f8fafc; border-top: 1px solid #cbd5e1; padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: #475569; }
     .sig-clear { background: #e2e8f0; border: none; border-radius: 6px; padding: 5px 10px; font-weight: bold; cursor: pointer; color: #0f172a; }
 
-    /* 2-Stufen-Tourlogik Buttons */
-    .tour-start-btn { width: 100%; background: #16a34a; color: #fff; border: none; border-radius: 12px; padding: 18px 14px; font-size: 17px; font-weight: bold; cursor: pointer; text-align: center; box-shadow: 0 4px 12px rgba(22,163,74,0.28); margin-bottom: 14px; transition: 0.15s; }
+    /* Richtungs-Auswahl (3-Tipp-Rundfahrt) */
+    .dir-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .dir-btn { padding: 12px 6px; border: 2px solid #cbd5e1; border-radius: 11px; background: #f8fafc; color: #1e293b; font-weight: bold; font-size: 13.5px; cursor: pointer; text-align: center; line-height: 1.25; transition: 0.15s; }
+    .dir-btn span { display: block; font-size: 11px; font-weight: normal; color: #64748b; margin-top: 3px; }
+    .dir-btn.active { border-color: #1d4ed8; background: #eff6ff; color: #1e3a8a; box-shadow: 0 2px 8px rgba(29,78,216,0.16); }
+    .dir-btn.active span { color: #1d4ed8; font-weight: bold; }
+
+    /* 4 große Ladungs-Kacheln */
+    .mat-grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .kb-mat-btn { padding: 15px 8px; font-weight: bold; font-size: 15px; border-radius: 11px; border: 2px solid #cbd5e1; background: #fff; color: #0f172a; cursor: pointer; text-align: center; transition: 0.12s; }
+    .kb-mat-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; box-shadow: 0 3px 10px rgba(15,23,42,0.2); }
+
+    /* Start / Stopp Tour-Buttons */
+    .tour-start-btn { width: 100%; background: #16a34a; color: #fff; border: none; border-radius: 12px; padding: 18px 14px; font-size: 17.5px; font-weight: bold; cursor: pointer; text-align: center; box-shadow: 0 4px 12px rgba(22,163,74,0.28); margin-bottom: 14px; transition: 0.15s; }
     .tour-start-btn.aktiv { background: #1e3a8a; box-shadow: 0 4px 12px rgba(30,58,138,0.28); }
     .tour-status-sub { display: block; font-size: 13px; font-weight: normal; margin-top: 4px; opacity: 0.95; }
 
-    .tour-banner { background: #fef3c7; border: 2px solid #f59e0b; border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .tour-banner { background: #fef3c7; border: 2px solid #f59e0b; border-radius: 11px; padding: 12px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .tour-banner-text { font-size: 13.5px; color: #78350f; line-height: 1.4; }
-    .tour-reset-btn { background: #fff; border: 1.5px solid #d97706; color: #92400e; border-radius: 8px; padding: 7px 10px; font-size: 12.5px; font-weight: bold; cursor: pointer; white-space: nowrap; }
+    .tour-reset-btn { background: #fff; border: 1.5px solid #d97706; color: #92400e; border-radius: 8px; padding: 8px 11px; font-size: 12.5px; font-weight: bold; cursor: pointer; white-space: nowrap; }
 
-    .tour-end-btn { width: 100%; background: #ea580c; color: #fff; border: none; padding: 19px 14px; border-radius: 12px; font-size: 17.5px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 14px rgba(234,88,12,0.3); margin-top: 6px; }
+    .tour-end-btn { width: 100%; background: #ea580c; color: #fff; border: none; padding: 19px 14px; border-radius: 12px; font-size: 17.5px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 14px rgba(234,88,12,0.3); margin-top: 8px; }
     .tour-end-btn:hover { background: #c2410c; }
     .tour-end-btn:disabled { background: #94a3b8; box-shadow: none; cursor: not-allowed; }
 
-    .mat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
-    .kb-mat-btn { padding: 12px 4px; font-weight: bold; font-size: 13.5px; border-radius: 8px; border: 1.5px solid #cbd5e1; background: #fff; color: #0f172a; cursor: pointer; transition: 0.12s; }
-    .kb-mat-btn.active { background: #1b2a4a; color: #fff; border-color: #1b2a4a; }
+    /* Einklappbare Experten-Details */
+    details.opt-box { border: 1.5px solid #cbd5e1; border-radius: 10px; background: #f8fafc; padding: 10px 12px; margin: 12px 0; }
+    details.opt-box summary { font-weight: bold; font-size: 14px; color: #334155; cursor: pointer; list-style: none; }
+    details.opt-box summary::-webkit-details-marker { display: none; }
+    details.opt-box[open] summary { margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
 
     .fav-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .fav-chip { background: #e2e8f0; border: none; border-radius: 999px; padding: 6px 11px; font-size: 12.5px; font-weight: bold; color: #1e293b; cursor: pointer; }
 
     .fill-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-    .fill-btn { padding: 11px 2px; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #f8fafc; font-weight: bold; font-size: 13.5px; cursor: pointer; text-align: center; }
+    .fill-btn { padding: 10px 2px; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #fff; font-weight: bold; font-size: 13px; cursor: pointer; text-align: center; }
     .fill-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
 
-    .cam-box { border: 2px dashed #94a3b8; border-radius: 10px; padding: 12px; text-align: center; background: #f8fafc; }
+    .cam-box { border: 2px dashed #94a3b8; border-radius: 10px; padding: 12px; text-align: center; background: #fff; }
     .cam-btn { display: inline-block; background: #334155; color: #fff; padding: 11px 16px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; }
 
-    .price-card { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 10px; padding: 14px 16px; margin: 16px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .price-title { font-size: 12.5px; font-weight: bold; color: #166534; text-transform: uppercase; }
-    .price-val { font-size: 21px; font-weight: bold; color: #0f172a; margin: 2px 0; }
+    .price-card { background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 10px; padding: 13px 15px; margin: 14px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .price-title { font-size: 12px; font-weight: bold; color: #166534; text-transform: uppercase; }
+    .price-val { font-size: 20px; font-weight: bold; color: #0f172a; margin: 2px 0; }
     .price-sub { font-size: 13px; color: #475569; }
 
-    .info-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 9px; padding: 12px 14px; font-size: 13.5px; color: #1e3a8a; margin-bottom: 16px; line-height: 1.45; }
+    .info-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 9px; padding: 12px 14px; font-size: 13.5px; color: #1e3a8a; margin-bottom: 14px; line-height: 1.45; }
     .agb-row { display: flex; align-items: flex-start; gap: 12px; margin: 16px 0 20px; font-size: 14px; color: #334155; line-height: 1.4; }
     .agb-row input { width: 24px; height: 24px; margin-top: 2px; flex-shrink: 0; accent-color: #16a34a; }
 
@@ -87,20 +100,20 @@
     .abhol-btn:hover { background: #b91c1c; }
 
     .hidden { display: none !important; }
-    .success-box { padding: 30px 20px; text-align: center; }
+    .success-box { padding: 28px 18px; text-align: center; }
     .success-box h2 { color: #16a34a; margin-top: 0; font-size: 22px; }
 
     @media (max-width: 680px) {
       body { padding: 6px; }
-      .grid { grid-template-columns: 1fr; gap: 12px; }
-      .body { padding: 15px; }
+      .grid { grid-template-columns: 1fr; gap: 11px; }
+      .body { padding: 14px; }
     }
   </style>
 </head>
 <body>
   <div class="box">
     <div class="head">
-      <h1>🚛 Kalle Box V3.1 · Container, Abholung & Transport</h1>
+      <h1>🚛 Kalle Box V3.2 · Container, Abholung & Transport</h1>
       <p>SK Erd- und Tiefbau GmbH · Pegau · Dispo: 0177 / 27 79 572</p>
     </div>
 
@@ -117,7 +130,7 @@
         <button type="button" id="sub-holen" class="sub-btn" onclick="setContSubModus('holen')">🔴 Container holen (Quittung)</button>
       </div>
 
-      <!-- BEREICH A: CONTAINER HOLEN (AUSWAHL, WAS IST DRAUF, UNTERSCHRIFT) -->
+      <!-- BEREICH A: CONTAINER HOLEN -->
       <div id="abholen-wrap" class="hidden">
         <div class="info-box" style="background:#fef2f2; border-color:#fecaca; color:#7f1d1d;">
           <b>🔴 Container abholen & Folgelieferschein erstellen:</b> Gestellten Container auswählen, Inhalt prüfen/anpassen und vom Bauherrn unterschreiben lassen. Stellzeit & Standmiete werden automatisch berechnet.
@@ -312,7 +325,7 @@
         <button id="btn-senden" class="submit-btn" onclick="bestellungAbsenden()">✅ Verbindlich bestellen / Container stellen</button>
       </div>
 
-      <!-- BEREICH 3: SK-INTERN 2-BUTTON-TOURLOGIK & MATERIAL-SCHNELLWAHL -->
+      <!-- BEREICH 3: SK-INTERN ENTSCHLACKTER 3-TIPP-RUNDFAHRT-MODUS -->
       <div id="intern-wrap" class="hidden">
         <div id="geplante-touren-box" class="info-box hidden" style="background:#fefce8; border-color:#fde047; color:#713f12;">
           <label style="color:#713f12; margin-bottom:4px;">📅 Heutige geplante Tour aus Kalender „Transport“ übernehmen:</label>
@@ -321,142 +334,84 @@
           </select>
         </div>
 
-        <button type="button" id="btn-tour-laden" class="tour-start-btn" onclick="tourStartenLaden()">
-          🚛 LADEN / START
-          <span id="gps-laden-info" class="tour-status-sub">1. Tippen beim Beladen / Abfahrt → erfasst Start-GPS & Uhrzeit</span>
-        </button>
-
+        <!-- AKTIVER TOUR-BANNER (ERSCHEINT WÄHREND DER FAHRT) -->
         <div id="tour-aktiv-banner" class="tour-banner hidden">
           <div class="tour-banner-text">
-            <b>🟡 TOUR LÄUFT (Vorgang offen):</b><br>
-            <span id="tour-banner-details">Start erfasst – am Ziel unten mit „Ankommen / Entladen“ abschließen.</span>
+            <b>🟡 FAHRT LÄUFT:</b><br>
+            <span id="tour-banner-details">Start erfasst – bei Ankunft unten Tour beenden.</span>
           </div>
-          <button type="button" class="tour-reset-btn" onclick="tourZuruecksetzen()">✖ Neu</button>
+          <button type="button" class="tour-reset-btn" onclick="tourZuruecksetzen()">✖ Abbruch</button>
         </div>
 
-        <div style="margin-bottom: 14px;">
-          <label>Material / Ladung auswählen (1-Klick):</label>
-          <div id="kb-mat-buttons" class="mat-grid">
-            <button type="button" onclick="selectMaterial('Beton', this)" class="kb-mat-btn">🧱 Beton</button>
-            <button type="button" onclick="selectMaterial('Asphalt', this)" class="kb-mat-btn">🛣️ Asphalt</button>
-            <button type="button" onclick="selectMaterial('Schotter / RC 0-32', this)" class="kb-mat-btn">🪨 Schotter / RC</button>
-            <button type="button" onclick="selectMaterial('Kies', this)" class="kb-mat-btn">⚪ Kies</button>
-            <button type="button" onclick="selectMaterial('Sand', this)" class="kb-mat-btn">⏳ Sand</button>
-            <button type="button" onclick="selectMaterial('Frostschutz 0/32', this)" class="kb-mat-btn active">❄️ Frostschutz</button>
-            <button type="button" onclick="selectMaterial('Bodenaushub', this)" class="kb-mat-btn">🚜 Aushub</button>
-            <button type="button" onclick="selectMaterial('Bauschutt', this)" class="kb-mat-btn">🧱 Bauschutt</button>
-            <button type="button" onclick="selectMaterial('Maschinentransport', this)" class="kb-mat-btn">🏗️ Maschine</button>
-          </div>
-          <input id="int-material" type="text" value="Frostschutz 0/32" oninput="berechneFuellstand(); speichereTourEntwurf()" placeholder="Oder eigenes Material / Maschine eingeben...">
+        <!-- 1. ART DER FAHRT (3 KLARE BUTTONS) -->
+        <label>1. Art der Fahrt wählen:</label>
+        <div class="dir-grid">
+          <button type="button" id="dir-hin" class="dir-btn active" onclick="setFahrtTyp('hin')">
+            ➡️ HIN-FAHRT
+            <span>Bauhof → Baustelle</span>
+          </button>
+          <button type="button" id="dir-rund" class="dir-btn" onclick="setFahrtTyp('rund')">
+            ⇄ RUNDFAHRT
+            <span>Pegau → Bau → Pegau</span>
+          </button>
+          <button type="button" id="dir-direkt" class="dir-btn" onclick="setFahrtTyp('direkt')">
+            🔄 BAU → ZIEL
+            <span>Baustelle / Deponie</span>
+          </button>
         </div>
 
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:14px;">
+        <!-- START-BUTTON -->
+        <button type="button" id="btn-tour-laden" class="tour-start-btn" onclick="tourStartenLaden()">
+          🟢 FAHRT STARTEN (JETZT LOSFAHREN)
+          <span id="gps-laden-info" class="tour-status-sub">Erfasst Start-Uhrzeit & GPS beim Losfahren</span>
+        </button>
+
+        <!-- 2. WAS GELADEN? (4 GROSSE KACHELN) -->
+        <label>2. Was ist geladen?</label>
+        <div class="mat-grid-4">
+          <button type="button" id="mat-kachel-maschine" onclick="selectKategorie('Maschinentransport', this)" class="kb-mat-btn active">🚜 Maschine / Bagger</button>
+          <button type="button" id="mat-kachel-schuett" onclick="selectKategorie('Schotter / Kies / Sand', this)" class="kb-mat-btn">🪨 Schüttgut</button>
+          <button type="button" id="mat-kachel-aushub" onclick="selectKategorie('Aushub / Bauschutt', this)" class="kb-mat-btn">♻️ Aushub / Schutt</button>
+          <button type="button" id="mat-kachel-sonst" onclick="selectKategorie('Beton / Asphalt / Material', this)" class="kb-mat-btn">🧱 Beton / Material</button>
+        </div>
+
+        <!-- MENGEN-ZEILE (ERSCHEINT AUTOMATISCH BEI SCHÜTTGUT / AUSHUB) -->
+        <div id="einfach-menge-wrap" class="hidden" style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:12px;">
           <div>
-            <label>Menge (m³ / t / Stk)</label>
-            <input id="kb-menge" type="number" step="0.1" placeholder="z. B. 2.5 (leer = Container-%)" oninput="uebernehmeDirektMenge(); speichereTourEntwurf()">
+            <label>Menge (optional)</label>
+            <input id="kb-menge" type="number" step="0.5" placeholder="z. B. 8" oninput="uebernehmeDirektMenge(); speichereTourEntwurf()">
           </div>
           <div>
             <label>Einheit</label>
             <select id="kb-einheit" onchange="uebernehmeDirektMenge(); speichereTourEntwurf()">
-              <option value="m³">m³ (Kubikmeter)</option>
               <option value="t">t (Tonnen)</option>
-              <option value="Stk">Stk / Maschine</option>
+              <option value="m³">m³ (Kubikmeter)</option>
+              <option value="Stk">Stk / Fuhre</option>
             </select>
           </div>
         </div>
 
+        <!-- 3. PROJEKT & FAHRZEUG -->
         <div class="grid">
           <div class="full">
-            <label>1. Bauprojekt / Kostenträger (oder automatische GPS-Erkennung)</label>
-            <select id="int-projekt" onchange="speichereTourEntwurf(); berechneInternLive()">
-              <option value="Bauhof / Allgemein">⏳ Lade aktive Bauprojekte...</option>
+            <label>3. Für welches Bauprojekt? *</label>
+            <select id="int-projekt" onchange="aktualisiereStreckeAusFahrtTyp(); speichereTourEntwurf(); berechneInternLive()">
+              <option value="">⏳ Lade aktive Bauprojekte...</option>
             </select>
           </div>
 
           <div>
-            <label>2. Fahrzeug *</label>
+            <label>Fahrzeug</label>
             <select id="int-fahrzeug" onchange="speichereTourEntwurf(); berechneInternLive()">
+              <option value="Tieflader / Maschinentransport">Tieflader / Maschinentransport (105 €/h)</option>
               <option value="3-Achs Volvo">3-Achs Volvo (Abrollkipper · 95 €/h)</option>
               <option value="2-Achser MAN">2-Achser MAN (14 t · 78 €/h)</option>
               <option value="Multicar">Multicar (62 €/h)</option>
-              <option value="Tieflader / Maschinentransport">Tieflader / Maschinentransport (105 €/h)</option>
             </select>
           </div>
 
           <div>
-            <label>3. Containergröße (m³) / Aufbau *</label>
-            <select id="int-container" onchange="berechneFuellstand(); speichereTourEntwurf()">
-              <option value="1,5 m³">1,5 m³ Container</option>
-              <option value="2,0 m³">2,0 m³ Container</option>
-              <option value="2,5 m³">2,5 m³ Container</option>
-              <option value="3,0 m³">3,0 m³ Container</option>
-              <option value="5,0 m³">5,0 m³ Container</option>
-              <option value="5,5 m³">5,5 m³ Container</option>
-              <option value="7,0 m³">7,0 m³ Container</option>
-              <option value="7,5 m³">7,5 m³ Container</option>
-              <option value="10,0 m³" selected>10,0 m³ Container</option>
-              <option value="12,0 m³">12,0 m³ Container</option>
-              <option value="15,0 m³">15,0 m³ Container</option>
-              <option value="20,0 m³">20,0 m³ Container</option>
-              <option value="30,0 m³">30,0 m³ Container</option>
-              <option value="40,0 m³">40,0 m³ Container</option>
-              <option value="12,0 m³ Kipper / Pritsche">Kipper / Pritsche (12,0 m³)</option>
-            </select>
-          </div>
-
-          <div class="full">
-            <label>4. Füllstand in 10er-Schritten (%) (für Container)</label>
-            <div class="fill-grid">
-              <button type="button" class="fill-btn" data-pct="10" onclick="setFuellgrad(10, this)">10%</button>
-              <button type="button" class="fill-btn" data-pct="20" onclick="setFuellgrad(20, this)">20%</button>
-              <button type="button" class="fill-btn" data-pct="30" onclick="setFuellgrad(30, this)">30%</button>
-              <button type="button" class="fill-btn" data-pct="40" onclick="setFuellgrad(40, this)">40%</button>
-              <button type="button" class="fill-btn" data-pct="50" onclick="setFuellgrad(50, this)">50%</button>
-              <button type="button" class="fill-btn" data-pct="60" onclick="setFuellgrad(60, this)">60%</button>
-              <button type="button" class="fill-btn" data-pct="70" onclick="setFuellgrad(70, this)">70%</button>
-              <button type="button" class="fill-btn" data-pct="80" onclick="setFuellgrad(80, this)">80%</button>
-              <button type="button" class="fill-btn" data-pct="90" onclick="setFuellgrad(90, this)">90%</button>
-              <button type="button" class="fill-btn active" data-pct="100" onclick="setFuellgrad(100, this)">100%</button>
-            </div>
-          </div>
-
-          <div>
-            <label>5. Beladestelle (Von)</label>
-            <input type="text" id="int-quelle" value="Bauhof Pegau" oninput="speichereTourEntwurf()" placeholder="Leer = automatische Start-GPS-Erkennung">
-            <div class="fav-row">
-              <button type="button" class="fav-chip" onclick="setOrt('int-quelle','Bauhof Pegau')">🏠 Bauhof Pegau</button>
-              <button type="button" class="fav-chip" onclick="setOrtProjekt('int-quelle')">🏗️ Baustelle</button>
-            </div>
-          </div>
-
-          <div>
-            <label>6. Entladestelle (Nach)</label>
-            <input type="text" id="int-ziel" oninput="speichereTourEntwurf()" placeholder="Leer = automatische Ziel-GPS-Erkennung">
-            <div class="fav-row">
-              <button type="button" class="fav-chip" onclick="setOrtProjekt('int-ziel')">🏗️ Baustelle</button>
-              <button type="button" class="fav-chip" onclick="setOrt('int-ziel','Kippstelle Backhaus Hennig (Rüssen)')">⛰️ Kippstelle Rüssen</button>
-              <button type="button" class="fav-chip" onclick="setOrt('int-ziel','Bauhof Pegau')">🏠 Bauhof Pegau</button>
-            </div>
-          </div>
-
-          <div class="full">
-            <label>Zusammenfassung Ladung / Volumen *</label>
-            <input type="text" id="int-menge" value="Container 10,0 m³ – Füllstand 100 % (10,00 m³ · ca. 18,0 to)" oninput="speichereTourEntwurf()">
-          </div>
-
-          <div>
-            <label>Abrechnungsart & Umlaufzeit (Std.)</label>
-            <div style="display:grid; grid-template-columns: 1.3fr 0.7fr; gap:6px;">
-              <select id="int-abrechnung" onchange="berechneInternLive(); speichereTourEntwurf()">
-                <option value="zeit">Nach Zeit (LKW-Std.)</option>
-                <option value="pauschal">Fuhrenpauschale</option>
-              </select>
-              <input type="number" id="int-stunden" value="1.0" min="0.25" max="12" step="0.25" oninput="berechneInternLive(); speichereTourEntwurf()">
-            </div>
-          </div>
-
-          <div>
-            <label>Fahrer *</label>
+            <label>Fahrer</label>
             <select id="int-fahrer" onchange="speichereTourEntwurf()">
               <option value="Tilo Keller">Tilo Keller</option>
               <option value="Philipp Sturm">Philipp Sturm</option>
@@ -466,33 +421,82 @@
               <option value="Sebastian">Sebastian</option>
             </select>
           </div>
+        </div>
 
-          <div class="full">
-            <label>Bemerkung / Wiegeschein-Nr. (optional)</label>
-            <input type="text" id="int-bemerkung" oninput="speichereTourEntwurf()" placeholder="z. B. 2. Fuhre, abgestellt Einfahrt">
-          </div>
+        <!-- EINKLAPPBARE DETAILS (NUR WENN MAN MAL WAS SPEZIELLES BRAUCHT) -->
+        <details class="opt-box">
+          <summary>⚙️ Details, Strecke, Foto & Bemerkung (optional aufklappen)</summary>
+          <div class="grid" style="margin-top:8px;">
+            <div class="full">
+              <label>Genaue Material- / Maschinenbezeichnung</label>
+              <input id="int-material" type="text" value="Maschinentransport" oninput="speichereTourEntwurf()" placeholder="z. B. Komatsu Bagger, Schotter 0/32...">
+            </div>
 
-          <div class="full">
-            <label>📸 Foto von Mulde / Ladung / Stellplatz (optional)</label>
-            <div class="cam-box">
-              <label for="int-foto-input" class="cam-btn">📷 Kamera öffnen / Foto wählen</label>
-              <input type="file" id="int-foto-input" accept="image/*" capture="environment" style="display:none;" onchange="verarbeiteFotoInput(this)">
-              <div id="foto-status" style="font-size:12.5px; color:#475569; margin-top:6px;">Kein Foto ausgewählt</div>
+            <div>
+              <label>Startort (Von)</label>
+              <input type="text" id="int-quelle" value="Bauhof Pegau" oninput="speichereTourEntwurf()">
+            </div>
+
+            <div>
+              <label>Zielort (Nach)</label>
+              <input type="text" id="int-ziel" value="" oninput="speichereTourEntwurf()" placeholder="Automatisch Projekt / Deponie">
+              <div class="fav-row">
+                <button type="button" class="fav-chip" onclick="setOrt('int-ziel','Kippstelle Backhaus Hennig (Rüssen)')">⛰️ Kippstelle Rüssen</button>
+                <button type="button" class="fav-chip" onclick="setOrt('int-ziel','Bauhof Pegau')">🏠 Bauhof Pegau</button>
+              </div>
+            </div>
+
+            <div>
+              <label>Containergröße / Aufbau</label>
+              <select id="int-container" onchange="berechneFuellstand(); speichereTourEntwurf()">
+                <option value="Tieflader / Pritsche" selected>Tieflader / Pritsche</option>
+                <option value="2,5 m³">2,5 m³ Container</option>
+                <option value="5,0 m³">5,0 m³ Container</option>
+                <option value="10,0 m³">10,0 m³ Container</option>
+                <option value="12,0 m³ Kipper">12,0 m³ Kipper</option>
+                <option value="15,0 m³">15,0 m³ Container</option>
+              </select>
+            </div>
+
+            <div>
+              <label>Umlaufzeit (Std.) & Verrechnung</label>
+              <div style="display:grid; grid-template-columns: 1.3fr 0.7fr; gap:6px;">
+                <select id="int-abrechnung" onchange="berechneInternLive(); speichereTourEntwurf()">
+                  <option value="zeit">Nach Zeit (Std.)</option>
+                  <option value="pauschal">Fuhrenpauschale</option>
+                </select>
+                <input type="number" id="int-stunden" value="1.0" min="0.25" max="12" step="0.25" oninput="berechneInternLive(); speichereTourEntwurf()">
+              </div>
+            </div>
+
+            <div class="full">
+              <label>Zusammenfassung Ladung</label>
+              <input type="text" id="int-menge" value="1 Stk (Maschinentransport)" oninput="speichereTourEntwurf()">
+            </div>
+
+            <div class="full">
+              <label>Bemerkung / Wiegeschein-Nr. (optional)</label>
+              <input type="text" id="int-bemerkung" oninput="speichereTourEntwurf()" placeholder="z. B. Bagger umgesetzt, 2. Fuhre">
+            </div>
+
+            <div class="full">
+              <label>📸 Foto (optional)</label>
+              <div class="cam-box">
+                <label for="int-foto-input" class="cam-btn">📷 Kamera öffnen / Foto wählen</label>
+                <input type="file" id="int-foto-input" accept="image/*" capture="environment" style="display:none;" onchange="verarbeiteFotoInput(this)">
+                <div id="foto-status" style="font-size:12.5px; color:#475569; margin-top:6px;">Kein Foto ausgewählt</div>
+              </div>
             </div>
           </div>
-        </div>
-
-        <div class="price-card" style="background:#eff6ff; border-color:#93c5fd;">
-          <div>
-            <div class="price-title" style="color:#1e40af;">Interne Projekt-Verrechnung (SK-Intern)</div>
-            <div class="price-val" id="int-live-wert">95,00 € netto</div>
-            <div class="price-sub" id="int-live-sub">1,00 Std. × 95,00 €/h (3-Achs Volvo inkl. Fahrer)</div>
+          <div style="font-size:13px; color:#1e40af; font-weight:bold; margin-top:4px;">
+            💶 Interne Verrechnung: <span id="int-live-wert">105,00 € netto</span> (<span id="int-live-sub">1,00 Std.</span>)
           </div>
-        </div>
+        </details>
 
+        <!-- ZIEL / RÜCKKEHR BUTTON -->
         <button id="btn-intern" class="tour-end-btn" onclick="tourBeendenUndLieferscheinErstellen()">
-          🏁 ANKOMMEN / ENTLADEN & LIEFERSCHEIN ERSTELLEN
-          <span id="gps-kippen-info" class="tour-status-sub">2. Erfasst Ziel-GPS & Ankunftszeit und bucht Ist-Kosten aufs Projekt</span>
+          🏁 TOUR BEENDEN & LIEFERSCHEIN ERSTELLEN
+          <span id="gps-kippen-info" class="tour-status-sub">Erfasst Ankunft & erstellt sofort das Lieferschein-PDF in 05_Belege</span>
         </button>
       </div>
     </div>
@@ -513,6 +517,7 @@
     let GEWAEHLTER_CONTAINER = null;
     let SIG_HAS_DRAWN = false;
 
+    let FAHRT_TYP = 'hin';
     let FUELL_PROZENT = 100;
     let FOTO_DATA_URL = '';
     let GPS_STATE = { laden: null, kippen: null };
@@ -556,6 +561,81 @@
     const morgen = new Date();
     morgen.setDate(morgen.getDate() + 1);
     document.getElementById('wunsch-datum').value = morgen.toISOString().split('T')[0];
+
+    // ========================================================================
+    // NEUE 3-TIPP-RUNDFAHRT-LOGIK (SK-INTERN)
+    // ========================================================================
+    function setFahrtTyp(typ) {
+      FAHRT_TYP = typ;
+      document.getElementById('dir-hin').classList.toggle('active', typ === 'hin');
+      document.getElementById('dir-rund').classList.toggle('active', typ === 'rund');
+      document.getElementById('dir-direkt').classList.toggle('active', typ === 'direkt');
+      aktualisiereStreckeAusFahrtTyp();
+      speichereTourEntwurf();
+    }
+
+    function aktualisiereStreckeAusFahrtTyp() {
+      const pVal = document.getElementById('int-projekt').value;
+      const pName = pVal.indexOf('||') !== -1 ? pVal.split('||')[1] : (pVal || 'Baustelle');
+      const qFeld = document.getElementById('int-quelle');
+      const zFeld = document.getElementById('int-ziel');
+      const endInfo = document.getElementById('gps-kippen-info');
+
+      if (FAHRT_TYP === 'hin') {
+        qFeld.value = 'Bauhof Pegau';
+        zFeld.value = pName;
+        endInfo.innerText = 'Tippen bei Ankunft auf Baustelle → erstellt Lieferschein in 05_Belege';
+      } else if (FAHRT_TYP === 'rund') {
+        qFeld.value = 'Bauhof Pegau';
+        zFeld.value = pName + ' ⇄ Bauhof Pegau (Rundfahrt)';
+        endInfo.innerText = 'Tippen bei Rückkehr in Pegau → bucht komplette Rundfahrt auf ' + pName;
+      } else {
+        qFeld.value = pName;
+        if (!zFeld.value || zFeld.value.indexOf('Rundfahrt') !== -1) zFeld.value = 'Kippstelle / Zielort';
+        endInfo.innerText = 'Tippen am Zielort → erstellt Lieferschein in 05_Belege';
+      }
+    }
+
+    function selectKategorie(matName, btnEl) {
+      document.getElementById('int-material').value = matName;
+      document.querySelectorAll('.kb-mat-btn').forEach(btn => btn.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      const mengeWrap = document.getElementById('einfach-menge-wrap');
+      if (matName === 'Maschinentransport') {
+        mengeWrap.classList.add('hidden');
+        mengeWrap.style.display = 'none';
+        document.getElementById('int-fahrzeug').value = 'Tieflader / Maschinentransport';
+        document.getElementById('int-container').value = 'Tieflader / Pritsche';
+        document.getElementById('kb-einheit').value = 'Stk';
+        document.getElementById('kb-menge').value = '1';
+        document.getElementById('int-menge').value = '1 Stk (Maschinentransport)';
+      } else {
+        mengeWrap.classList.remove('hidden');
+        mengeWrap.style.display = 'grid';
+        if (document.getElementById('kb-menge').value === '1' && document.getElementById('kb-einheit').value === 'Stk') {
+          document.getElementById('kb-menge').value = '';
+        }
+        document.getElementById('kb-einheit').value = 't';
+        if (document.getElementById('int-fahrzeug').value === 'Tieflader / Maschinentransport') {
+          document.getElementById('int-fahrzeug').value = '2-Achser MAN';
+        }
+        uebernehmeDirektMenge();
+      }
+      berechneInternLive();
+      speichereTourEntwurf();
+    }
+
+    function uebernehmeDirektMenge() {
+      const mVal = parseFloat(document.getElementById('kb-menge').value);
+      const einh = document.getElementById('kb-einheit').value;
+      const mat = document.getElementById('int-material').value.trim();
+      if (!isNaN(mVal) && mVal > 0) {
+        document.getElementById('int-menge').value = mVal.toString().replace('.', ',') + ' ' + einh + (mat ? (' (' + mat + ')') : '');
+      } else {
+        document.getElementById('int-menge').value = '1 Fuhre (' + (mat || 'Material') + ')';
+      }
+    }
 
     // ========================================================================
     // CONTAINER HOLEN (LISTE, AUSWAHL, UNTERSCHRIFT, FOLGELIEFERSCHEIN)
@@ -625,7 +705,6 @@
       document.getElementById('abh-stellzeit-info').innerText =
         'Gestellt am ' + GEWAEHLTER_CONTAINER.datum + ' (' + GEWAEHLTER_CONTAINER.tage + ' Tage)' + mieteTxt;
 
-      // Material im Dropdown passend vorwählen
       const matSel = document.getElementById('abh-material');
       const altMat = String(GEWAEHLTER_CONTAINER.material || '').toLowerCase();
       for (let i = 0; i < matSel.options.length; i++) {
@@ -729,36 +808,8 @@
     }
 
     // ========================================================================
-    // BESTEHENDE SK-INTERN & BESTELL-FUNKTIONEN
+    // TOUR-STATUS & SPEICHERN IM HANDY
     // ========================================================================
-    function selectMaterial(matName, btnEl) {
-      document.getElementById('int-material').value = matName;
-      document.querySelectorAll('.kb-mat-btn').forEach(btn => btn.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-
-      if (matName === 'Maschinentransport') {
-        document.getElementById('int-fahrzeug').value = 'Tieflader / Maschinentransport';
-        document.getElementById('kb-einheit').value = 'Stk';
-        if (!document.getElementById('kb-menge').value) document.getElementById('kb-menge').value = '1';
-        uebernehmeDirektMenge();
-        berechneInternLive();
-      } else if (!document.getElementById('kb-menge').value) {
-        berechneFuellstand();
-      }
-      speichereTourEntwurf();
-    }
-
-    function uebernehmeDirektMenge() {
-      const mVal = parseFloat(document.getElementById('kb-menge').value);
-      const einh = document.getElementById('kb-einheit').value;
-      const mat = document.getElementById('int-material').value.trim();
-      if (!isNaN(mVal) && mVal > 0) {
-        document.getElementById('int-menge').value = mVal.toString().replace('.', ',') + ' ' + einh + (mat ? (' (' + mat + ')') : '');
-      } else {
-        berechneFuellstand();
-      }
-    }
-
     function aktualisiereTourBanner() {
       const btnStart = document.getElementById('btn-tour-laden');
       const infoEl = document.getElementById('gps-laden-info');
@@ -767,15 +818,18 @@
 
       if (GPS_STATE.laden) {
         btnStart.classList.add('aktiv');
-        infoEl.innerText = '✔ Gestartet um ' + GPS_STATE.laden.zeit + ' Uhr' + (GPS_STATE.laden.coords ? (' · GPS: ' + GPS_STATE.laden.coords) : '');
+        btnStart.childNodes[0].textContent = '🔵 FAHRT LÄUFT SEIT ' + GPS_STATE.laden.zeit + ' UHR ';
+        infoEl.innerText = 'Start erfasst · unten mit „Tour beenden“ abschließen';
         banner.classList.remove('hidden');
         const pVal = document.getElementById('int-projekt').value;
-        const pName = pVal.indexOf('||') !== -1 ? pVal.split('||')[1] : pVal;
-        details.innerHTML = 'Start: <b>' + GPS_STATE.laden.zeit + ' Uhr</b> · Ziel: <b>' + (document.getElementById('int-ziel').value || pName) + '</b><br>' +
-                            document.getElementById('int-menge').value + ' · ' + document.getElementById('int-material').value;
+        const pName = pVal.indexOf('||') !== -1 ? pVal.split('||')[1] : (pVal || 'Baustelle');
+        const typTxt = FAHRT_TYP === 'rund' ? 'Rundfahrt Pegau ⇄ ' + pName : (FAHRT_TYP === 'hin' ? 'Hin-Fahrt → ' + pName : pName);
+        details.innerHTML = 'Start: <b>' + GPS_STATE.laden.zeit + ' Uhr</b> · <b>' + typTxt + '</b><br>' +
+                            document.getElementById('int-material').value + ' (' + document.getElementById('int-fahrzeug').value + ')';
       } else {
         btnStart.classList.remove('aktiv');
-        infoEl.innerText = '1. Tippen beim Beladen / Abfahrt → erfasst Start-GPS & Uhrzeit';
+        btnStart.childNodes[0].textContent = '🟢 FAHRT STARTEN (JETZT LOSFAHREN) ';
+        infoEl.innerText = 'Erfasst Start-Uhrzeit & GPS beim Losfahren';
         banner.classList.add('hidden');
       }
     }
@@ -783,12 +837,12 @@
     function speichereTourEntwurf() {
       try {
         const entwurf = {
+          fahrtTyp: FAHRT_TYP,
           gpsLaden: GPS_STATE.laden,
           tourEventId: AKTIVE_TOUR_EVENT_ID,
           projekt: document.getElementById('int-projekt').value,
           fahrzeug: document.getElementById('int-fahrzeug').value,
           container: document.getElementById('int-container').value,
-          fuellProzent: FUELL_PROZENT,
           quelle: document.getElementById('int-quelle').value,
           ziel: document.getElementById('int-ziel').value,
           material: document.getElementById('int-material').value,
@@ -800,26 +854,21 @@
           fahrer: document.getElementById('int-fahrer').value,
           bemerkung: document.getElementById('int-bemerkung').value
         };
-        localStorage.setItem('kalle_box_tour_v3', JSON.stringify(entwurf));
+        localStorage.setItem('kalle_box_tour_v32', JSON.stringify(entwurf));
       } catch (e) {}
       aktualisiereTourBanner();
     }
 
     function ladeTourEntwurf() {
       try {
-        const raw = localStorage.getItem('kalle_box_tour_v3');
+        const raw = localStorage.getItem('kalle_box_tour_v32');
         if (!raw) return;
         const d = JSON.parse(raw);
+        if (d.fahrtTyp) setFahrtTyp(d.fahrtTyp);
         if (d.gpsLaden) GPS_STATE.laden = d.gpsLaden;
         if (d.tourEventId) AKTIVE_TOUR_EVENT_ID = d.tourEventId;
         if (d.fahrzeug) document.getElementById('int-fahrzeug').value = d.fahrzeug;
         if (d.container) document.getElementById('int-container').value = d.container;
-        if (d.fuellProzent) {
-          FUELL_PROZENT = d.fuellProzent;
-          document.querySelectorAll('.fill-btn').forEach(b => {
-            b.classList.toggle('active', parseInt(b.getAttribute('data-pct'), 10) === FUELL_PROZENT);
-          });
-        }
         if (d.quelle) document.getElementById('int-quelle').value = d.quelle;
         if (d.ziel) document.getElementById('int-ziel').value = d.ziel;
         if (d.material) document.getElementById('int-material').value = d.material;
@@ -840,7 +889,12 @@
     function tourZuruecksetzen() {
       GPS_STATE = { laden: null, kippen: null };
       AKTIVE_TOUR_EVENT_ID = '';
-      try { localStorage.removeItem('kalle_box_tour_v3'); } catch (e) {}
+      try {
+        const raw = JSON.parse(localStorage.getItem('kalle_box_tour_v32') || '{}');
+        delete raw.gpsLaden;
+        delete raw.tourEventId;
+        localStorage.setItem('kalle_box_tour_v32', JSON.stringify(raw));
+      } catch (e) {}
       aktualisiereTourBanner();
     }
 
@@ -849,7 +903,7 @@
       fetch(API_URL + '?mode=projekte')
         .then(r => r.json())
         .then(data => {
-          sel.innerHTML = '<option value="Bauhof / Allgemein">Automatisch per GPS / Bauhof Pegau</option>';
+          sel.innerHTML = '<option value="">-- Bitte Bauprojekt wählen --</option>';
           const liste = (data && data.projekte) ? data.projekte : [];
           liste.forEach(p => {
             const opt = document.createElement('option');
@@ -858,13 +912,14 @@
             sel.appendChild(opt);
           });
           try {
-            const saved = JSON.parse(localStorage.getItem('kalle_box_tour_v3') || '{}');
+            const saved = JSON.parse(localStorage.getItem('kalle_box_tour_v32') || '{}');
             if (saved.projekt) sel.value = saved.projekt;
           } catch (e) {}
+          aktualisiereStreckeAusFahrtTyp();
           aktualisiereTourBanner();
         })
         .catch(() => {
-          sel.innerHTML = '<option value="Bauhof / Allgemein">Automatisch per GPS / Bauhof Pegau</option>';
+          sel.innerHTML = '<option value="">-- Bauprojekt wählen --</option>';
         });
     }
 
@@ -897,8 +952,8 @@
       const t = GEPLANTE_TOUREN[parseInt(idxStr, 10)];
       if (!t) return;
       AKTIVE_TOUR_EVENT_ID = t.eventId || '';
-      document.getElementById('int-fahrzeug').value = t.fahrzeug || '3-Achs Volvo';
-      document.getElementById('int-material').value = t.material || '';
+      document.getElementById('int-fahrzeug').value = t.fahrzeug || 'Tieflader / Maschinentransport';
+      document.getElementById('int-material').value = t.material || 'Maschinentransport';
 
       if (t.projektSuch) {
         const pSel = document.getElementById('int-projekt');
@@ -909,25 +964,21 @@
           }
         }
       }
-      setOrtProjekt('int-ziel');
-      berechneFuellstand();
+      aktualisiereStreckeAusFahrtTyp();
       berechneInternLive();
       speichereTourEntwurf();
     }
 
     function tourStartenLaden() {
       const infoEl = document.getElementById('gps-laden-info');
-      infoEl.innerText = '⏳ Start-GPS & Uhrzeit werden erfasst...';
+      infoEl.innerText = '⏳ Start-Uhrzeit & GPS werden erfasst...';
 
       const jetzt = new Date();
       const zeitStr = jetzt.toTimeString().slice(0, 5);
 
       const fertigStart = (coordsStr) => {
         GPS_STATE.laden = { ts: jetzt.getTime(), zeit: zeitStr, coords: coordsStr };
-        const qFeld = document.getElementById('int-quelle');
-        if (coordsStr && (!qFeld.value.trim() || qFeld.value === 'GPS-Standort')) {
-          qFeld.value = 'GPS-Standort';
-        }
+        aktualisiereStreckeAusFahrtTyp();
         speichereTourEntwurf();
       };
 
@@ -939,7 +990,7 @@
       navigator.geolocation.getCurrentPosition(
         pos => fertigStart(pos.coords.latitude.toFixed(5) + ',' + pos.coords.longitude.toFixed(5)),
         () => fertigStart(''),
-        { enableHighAccuracy: true, timeout: 8000 }
+        { enableHighAccuracy: true, timeout: 6000 }
       );
     }
 
@@ -948,47 +999,8 @@
       speichereTourEntwurf();
     }
 
-    function setOrtProjekt(feldId) {
-      const val = document.getElementById('int-projekt').value;
-      const pName = val.indexOf('||') !== -1 ? val.split('||')[1] : val;
-      document.getElementById(feldId).value = pName;
-      speichereTourEntwurf();
-    }
-
-    function setFuellgrad(prozent, btn) {
-      FUELL_PROZENT = prozent;
-      document.getElementById('kb-menge').value = '';
-      document.querySelectorAll('.fill-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      berechneFuellstand();
-      speichereTourEntwurf();
-    }
-
     function berechneFuellstand() {
-      if (document.getElementById('kb-menge').value) {
-        uebernehmeDirektMenge();
-        return;
-      }
-      const cText = document.getElementById('int-container').value;
-      const mMatch = cText.match(/(\d+(?:[.,]\d+)?)/);
-      const nennM3 = mMatch ? parseFloat(mMatch[1].replace(',', '.')) : 10.0;
-      const effM3 = Math.round(nennM3 * (FUELL_PROZENT / 100) * 100) / 100;
-
-      const matLow = document.getElementById('int-material').value.toLowerCase();
-      let dichte = 1.7;
-      if (matLow.indexOf('frost') !== -1 || matLow.indexOf('schotter') !== -1 || matLow.indexOf('kies') !== -1 || matLow.indexOf('rc') !== -1) dichte = 1.8;
-      else if (matLow.indexOf('erd') !== -1 || matLow.indexOf('boden') !== -1 || matLow.indexOf('aushub') !== -1) dichte = 1.7;
-      else if (matLow.indexOf('bauschutt') !== -1 || matLow.indexOf('beton') !== -1) dichte = 1.6;
-      else if (matLow.indexOf('asphalt') !== -1) dichte = 1.55;
-      else if (matLow.indexOf('grün') !== -1 || matLow.indexOf('holz') !== -1) dichte = 0.5;
-
-      const tonnen = Math.round(effM3 * dichte * 10) / 10;
-      const nennStr = nennM3.toFixed(1).replace('.', ',') + ' m³';
-      const effStr = effM3.toFixed(2).replace('.', ',') + ' m³';
-      const toStr = tonnen.toFixed(1).replace('.', ',') + ' to';
-
-      document.getElementById('int-menge').value =
-        'Container ' + nennStr + ' – Füllstand ' + FUELL_PROZENT + ' % (' + effStr + ' · ca. ' + toStr + ')';
+      uebernehmeDirektMenge();
     }
 
     function berechneInternLive() {
@@ -1000,7 +1012,7 @@
       if (art === 'zeit') {
         const summe = std * satz;
         document.getElementById('int-live-wert').innerText = fmt(summe) + ' netto';
-        document.getElementById('int-live-sub').innerText = std.toFixed(2).replace('.', ',') + ' Std. × ' + fmt(satz) + '/h (' + fz + ' inkl. Fahrer)';
+        document.getElementById('int-live-sub').innerText = std.toFixed(2).replace('.', ',') + ' Std. × ' + fmt(satz) + '/h';
       } else {
         const pausch = fz.indexOf('Volvo') !== -1 ? 95.00 : (fz.indexOf('MAN') !== -1 ? 58.82 : 46.22);
         document.getElementById('int-live-wert').innerText = fmt(pausch) + ' netto';
@@ -1056,7 +1068,6 @@
       } else {
         document.getElementById('abholen-wrap').classList.add('hidden');
         document.getElementById('extern-wrap').classList.add('hidden');
-        berechneFuellstand();
         berechneInternLive();
       }
     }
@@ -1170,15 +1181,15 @@
       const material = document.getElementById('int-material').value.trim();
       const menge = document.getElementById('int-menge').value.trim();
 
-      if (!material || !menge) {
-        alert('Bitte Material und Menge auswählen.');
+      if (!material) {
+        alert('Bitte Ladung auswählen.');
         return;
       }
 
       const btn = document.getElementById('btn-intern');
       const infoEl = document.getElementById('gps-kippen-info');
       btn.disabled = true;
-      infoEl.innerText = '⏳ Ziel-GPS & Ankunftszeit werden erfasst...';
+      infoEl.innerText = '⏳ Ankunft wird erfasst & Lieferschein erzeugt...';
 
       const jetzt = new Date();
       const zeitKippenStr = jetzt.toTimeString().slice(0, 5);
@@ -1195,7 +1206,7 @@
         const projVal = document.getElementById('int-projekt').value;
         let projektFolderId = '';
         let projektName = 'Bauhof / Allgemein';
-        if (projVal.indexOf('||') !== -1) {
+        if (projVal && projVal.indexOf('||') !== -1) {
           const parts = projVal.split('||');
           projektFolderId = parts[0];
           projektName = parts[1];
@@ -1203,19 +1214,22 @@
 
         const quelleInput = document.getElementById('int-quelle').value.trim();
         const zielInput = document.getElementById('int-ziel').value.trim();
+        const fahrtTypText = FAHRT_TYP === 'rund' ? 'Rundfahrt (Pegau → Baustelle → Pegau)' : (FAHRT_TYP === 'hin' ? 'Hin-Fahrt' : 'Direktfahrt');
+
         const payload = {
           action: 'intern_transport',
+          fahrtTyp: FAHRT_TYP,
           tourEventId: AKTIVE_TOUR_EVENT_ID,
           projektFolderId: projektFolderId,
           projektName: projektName,
           fahrzeug: document.getElementById('int-fahrzeug').value,
-          containerGroesse: document.getElementById('int-container').value + ' (' + FUELL_PROZENT + ' %)',
-          quelle: quelleInput || (GPS_STATE.laden && GPS_STATE.laden.coords ? 'GPS-Standort' : 'Bauhof Pegau'),
-          ziel: zielInput || (zielCoordsStr ? 'GPS-Standort' : projektName),
+          containerGroesse: document.getElementById('int-container').value,
+          quelle: quelleInput || 'Bauhof Pegau',
+          ziel: zielInput || (FAHRT_TYP === 'rund' ? (projektName + ' ⇄ Bauhof Pegau') : projektName),
           material: material,
-          menge: menge,
+          menge: menge || ('1 Fuhre (' + material + ')'),
           fahrer: document.getElementById('int-fahrer').value,
-          bemerkung: document.getElementById('int-bemerkung').value.trim(),
+          bemerkung: (fahrtTypText + (document.getElementById('int-bemerkung').value.trim() ? (' | ' + document.getElementById('int-bemerkung').value.trim()) : '')),
           gpsLaden: GPS_STATE.laden ? GPS_STATE.laden.coords : '',
           zeitLaden: GPS_STATE.laden ? GPS_STATE.laden.zeit : '',
           gpsKippen: zielCoordsStr,
@@ -1224,8 +1238,6 @@
           umlaufStunden: document.getElementById('int-stunden').value,
           fotoDataUrl: FOTO_DATA_URL
         };
-
-        infoEl.innerText = '⏳ GPS wird aufgelöst & Lieferschein-PDF erzeugt...';
 
         sendeAnBackend(payload)
           .then(res => {
@@ -1236,14 +1248,14 @@
             document.getElementById('success-text').innerHTML =
               'Tour abgeschlossen! Lieferschein <b>' + res.boxId + '</b> wurde erstellt.<br>' +
               'Projekt: <b>' + res.projektName + '</b><br>' +
-              'Ladung: <b>' + menge + '</b> (' + material + ')<br>' +
+              'Fahrt: <b>' + fahrtTypText + '</b> · <b>' + (menge || material) + '</b><br>' +
               'Verrechnung: <b>' + (res.abrechnungsInfo || '') + '</b><br><br>' +
-              'Das Lieferschein-PDF liegt jetzt unter <b>05_Belege</b>, ist im Bautagebuch eingetragen und im Kalender <b>Transport</b> auf Grün gesetzt.';
+              'Das Lieferschein-PDF liegt jetzt unter <b>05_Belege</b> und steht im Bautagebuch.';
           })
           .catch(err => {
             alert('Fehler: ' + err.message);
             btn.disabled = false;
-            infoEl.innerText = '2. Erfasst Ziel-GPS & Ankunftszeit und bucht Ist-Kosten aufs Projekt';
+            infoEl.innerText = 'Erfasst Ankunft & erstellt sofort das Lieferschein-PDF in 05_Belege';
           });
       };
 
@@ -1255,7 +1267,7 @@
       navigator.geolocation.getCurrentPosition(
         pos => absendenMitZielGps(pos.coords.latitude.toFixed(5) + ',' + pos.coords.longitude.toFixed(5)),
         () => absendenMitZielGps(''),
-        { enableHighAccuracy: true, timeout: 8000 }
+        { enableHighAccuracy: true, timeout: 6000 }
       );
     }
 
