@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>Kalle Box V3.2 – Container, Abholung & SK-Transport</title>
+  <title>Kalle Box V3.3 – Container, Abholung & SK-Transport</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { width: 100%; margin: 0; padding: 0; background: #f1f5f9; color: #0f172a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
@@ -43,26 +43,37 @@
     .sig-bar { background: #f8fafc; border-top: 1px solid #cbd5e1; padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: #475569; }
     .sig-clear { background: #e2e8f0; border: none; border-radius: 6px; padding: 5px 10px; font-weight: bold; cursor: pointer; color: #0f172a; }
 
-    /* Richtungs-Auswahl (3-Tipp-Rundfahrt) */
-    .dir-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-    .dir-btn { padding: 12px 6px; border: 2px solid #cbd5e1; border-radius: 11px; background: #f8fafc; color: #1e293b; font-weight: bold; font-size: 13.5px; cursor: pointer; text-align: center; line-height: 1.25; transition: 0.15s; }
-    .dir-btn span { display: block; font-size: 11px; font-weight: normal; color: #64748b; margin-top: 3px; }
-    .dir-btn.active { border-color: #1d4ed8; background: #eff6ff; color: #1e3a8a; box-shadow: 0 2px 8px rgba(29,78,216,0.16); }
-    .dir-btn.active span { color: #1d4ed8; font-weight: bold; }
-
     /* 4 große Ladungs-Kacheln */
-    .mat-grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .mat-grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .kb-mat-btn { padding: 15px 8px; font-weight: bold; font-size: 15px; border-radius: 11px; border: 2px solid #cbd5e1; background: #fff; color: #0f172a; cursor: pointer; text-align: center; transition: 0.12s; }
     .kb-mat-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; box-shadow: 0 3px 10px rgba(15,23,42,0.2); }
 
     /* Start / Stopp Tour-Buttons */
-    .tour-start-btn { width: 100%; background: #16a34a; color: #fff; border: none; border-radius: 12px; padding: 18px 14px; font-size: 17.5px; font-weight: bold; cursor: pointer; text-align: center; box-shadow: 0 4px 12px rgba(22,163,74,0.28); margin-bottom: 14px; transition: 0.15s; }
+    .tour-start-btn { width: 100%; background: #16a34a; color: #fff; border: none; border-radius: 12px; padding: 18px 14px; font-size: 17.5px; font-weight: bold; cursor: pointer; text-align: center; box-shadow: 0 4px 12px rgba(22,163,74,0.28); margin-bottom: 12px; transition: 0.15s; }
     .tour-start-btn.aktiv { background: #1e3a8a; box-shadow: 0 4px 12px rgba(30,58,138,0.28); }
     .tour-status-sub { display: block; font-size: 13px; font-weight: normal; margin-top: 4px; opacity: 0.95; }
 
-    .tour-banner { background: #fef3c7; border: 2px solid #f59e0b; border-radius: 11px; padding: 12px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    /* Nachtrags-Button ("Tour vergessen / Nachbuchen") */
+    .nachtrag-open-btn { width: 100%; background: #fffbeb; color: #92400e; border: 2px dashed #d97706; border-radius: 11px; padding: 12px 14px; font-size: 14.5px; font-weight: 800; cursor: pointer; text-align: center; margin-bottom: 14px; transition: 0.15s; }
+    .nachtrag-open-btn:hover { background: #fef3c7; }
+    .nachtrag-box { background: #fffbeb; border: 2.5px solid #d97706; border-radius: 12px; padding: 14px; margin-bottom: 16px; }
+    .nachtrag-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .nachtrag-title { font-size: 15.5px; font-weight: 900; color: #78350f; }
+    .nachtrag-close { background: #fde68a; border: 1px solid #d97706; color: #78350f; border-radius: 7px; padding: 5px 10px; font-weight: bold; font-size: 12.5px; cursor: pointer; }
+
+    /* Aktiver Tour-Banner inkl. Zeitkorrektur */
+    .tour-banner { background: #fef3c7; border: 2px solid #f59e0b; border-radius: 11px; padding: 12px 14px; margin-bottom: 14px; }
+    .tour-banner-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .tour-banner-text { font-size: 13.5px; color: #78350f; line-height: 1.4; }
     .tour-reset-btn { background: #fff; border: 1.5px solid #d97706; color: #92400e; border-radius: 8px; padding: 8px 11px; font-size: 12.5px; font-weight: bold; cursor: pointer; white-space: nowrap; }
+    .zeit-korrektur-row { margin-top: 10px; padding-top: 9px; border-top: 1px dashed #d97706; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .zeit-korrektur-row label { margin: 0; font-size: 12.5px; color: #78350f; }
+    .zeit-korrektur-row input { width: 110px; padding: 7px 9px; font-size: 15px; font-weight: bold; border-color: #d97706; text-align: center; }
+
+    /* Etappen-Box (Start -> Ziel) */
+    .etappe-card { background: #eff6ff; border: 1.5px solid #93c5fd; border-radius: 11px; padding: 12px; margin-bottom: 14px; }
+    .etappe-title { font-size: 12.5px; font-weight: 900; color: #1e3a8a; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .etappe-pegau-btn { background: #dbeafe; color: #1e40af; border: 1px solid #60a5fa; border-radius: 7px; padding: 4px 9px; font-size: 12px; font-weight: 800; cursor: pointer; }
 
     .tour-end-btn { width: 100%; background: #ea580c; color: #fff; border: none; padding: 19px 14px; border-radius: 12px; font-size: 17.5px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 14px rgba(234,88,12,0.3); margin-top: 8px; }
     .tour-end-btn:hover { background: #c2410c; }
@@ -76,10 +87,6 @@
 
     .fav-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .fav-chip { background: #e2e8f0; border: none; border-radius: 999px; padding: 6px 11px; font-size: 12.5px; font-weight: bold; color: #1e293b; cursor: pointer; }
-
-    .fill-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-    .fill-btn { padding: 10px 2px; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #fff; font-weight: bold; font-size: 13px; cursor: pointer; text-align: center; }
-    .fill-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
 
     .cam-box { border: 2px dashed #94a3b8; border-radius: 10px; padding: 12px; text-align: center; background: #fff; }
     .cam-btn { display: inline-block; background: #334155; color: #fff; padding: 11px 16px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; }
@@ -113,7 +120,7 @@
 <body>
   <div class="box">
     <div class="head">
-      <h1>🚛 Kalle Box V3.2 · Container, Abholung & Transport</h1>
+      <h1>🚛 Kalle Box V3.3 · Container, Abholung & Etappen-Transport</h1>
       <p>SK Erd- und Tiefbau GmbH · Pegau · Dispo: 0177 / 27 79 572</p>
     </div>
 
@@ -325,7 +332,7 @@
         <button id="btn-senden" class="submit-btn" onclick="bestellungAbsenden()">✅ Verbindlich bestellen / Container stellen</button>
       </div>
 
-      <!-- BEREICH 3: SK-INTERN ENTSCHLACKTER 3-TIPP-RUNDFAHRT-MODUS -->
+      <!-- BEREICH 3: SK-INTERN ETAPPENWEISE EINZELFAHRTEN (START IN PEGAU) + NACHTRAGS-BUTTON -->
       <div id="intern-wrap" class="hidden">
         <div id="geplante-touren-box" class="info-box hidden" style="background:#fefce8; border-color:#fde047; color:#713f12;">
           <label style="color:#713f12; margin-bottom:4px;">📅 Heutige geplante Tour aus Kalender „Transport“ übernehmen:</label>
@@ -334,45 +341,122 @@
           </select>
         </div>
 
-        <!-- AKTIVER TOUR-BANNER (ERSCHEINT WÄHREND DER FAHRT) -->
+        <!-- AKTIVER TOUR-BANNER + ZEITKORREKTUR BEI VERGESSENEM AUSSCHALTEN -->
         <div id="tour-aktiv-banner" class="tour-banner hidden">
-          <div class="tour-banner-text">
-            <b>🟡 FAHRT LÄUFT:</b><br>
-            <span id="tour-banner-details">Start erfasst – bei Ankunft unten Tour beenden.</span>
+          <div class="tour-banner-top">
+            <div class="tour-banner-text">
+              <b>🟡 ETAPPE LÄUFT:</b><br>
+              <span id="tour-banner-details">Start erfasst – bei Ankunft am Ziel unten Etappe beenden.</span>
+            </div>
+            <button type="button" class="tour-reset-btn" onclick="tourZuruecksetzen()">✖ Abbruch</button>
           </div>
-          <button type="button" class="tour-reset-btn" onclick="tourZuruecksetzen()">✖ Abbruch</button>
+          <div class="zeit-korrektur-row">
+            <label for="korrektur-stunden">⏱️ Ausschalten vergessen? Echte Fahrtdauer (Std.):</label>
+            <input type="number" id="korrektur-stunden" step="0.25" min="0.25" max="12" placeholder="Auto" oninput="uebernehmeZeitKorrektur(this.value)">
+          </div>
         </div>
 
-        <!-- 1. ART DER FAHRT (3 KLARE BUTTONS) -->
-        <label>1. Art der Fahrt wählen:</label>
-        <div class="dir-grid">
-          <button type="button" id="dir-hin" class="dir-btn active" onclick="setFahrtTyp('hin')">
-            ➡️ HIN-FAHRT
-            <span>Bauhof → Baustelle</span>
-          </button>
-          <button type="button" id="dir-rund" class="dir-btn" onclick="setFahrtTyp('rund')">
-            ⇄ RUNDFAHRT
-            <span>Pegau → Bau → Pegau</span>
-          </button>
-          <button type="button" id="dir-direkt" class="dir-btn" onclick="setFahrtTyp('direkt')">
-            🔄 BAU → ZIEL
-            <span>Baustelle / Deponie</span>
-          </button>
-        </div>
-
-        <!-- START-BUTTON -->
+        <!-- START-BUTTON (START IMMER IN PEGAU ODER LETZTEM ZIELORT) -->
         <button type="button" id="btn-tour-laden" class="tour-start-btn" onclick="tourStartenLaden()">
-          🟢 FAHRT STARTEN (JETZT LOSFAHREN)
-          <span id="gps-laden-info" class="tour-status-sub">Erfasst Start-Uhrzeit & GPS beim Losfahren</span>
+          🟢 ETAPPE STARTEN (JETZT LOSFAHREN)
+          <span id="gps-laden-info" class="tour-status-sub">Startet in Pegau (oder ab letztem Ziel) &amp; erfasst GPS</span>
         </button>
 
-        <!-- 2. WAS GELADEN? (4 GROSSE KACHELN) -->
-        <label>2. Was ist geladen?</label>
+        <!-- BUTTON: TOUR VERGESSEN / LIEFERSCHEIN NACHBUCHEN -->
+        <button type="button" id="btn-open-nachtrag" class="nachtrag-open-btn" onclick="toggleNachtragBox(true)">
+          ➕ Tour vergessen? Lieferschein jetzt nachbuchen (mit Fahrtdauer)
+        </button>
+
+        <!-- NACHTRAGS-FORMULAR ("TOUR VERGESSEN – WIE LANGE BIST DU GEFAHREN?") -->
+        <div id="nachtrag-box" class="nachtrag-box hidden">
+          <div class="nachtrag-head">
+            <span class="nachtrag-title">📝 Vergessene Tour / Lieferschein nachbuchen</span>
+            <button type="button" class="nachtrag-close" onclick="toggleNachtragBox(false)">✕ Schließen</button>
+          </div>
+          <div class="grid" style="margin-bottom:8px;">
+            <div class="full">
+              <label>1. Für welches Projekt wird die Fahrt gebucht? *</label>
+              <select id="nach-projekt"></select>
+            </div>
+            <div>
+              <label>2. Startort (Von) *</label>
+              <input type="text" id="nach-quelle" value="Bauhof Pegau">
+            </div>
+            <div>
+              <label>3. Zielort (Nach) *</label>
+              <input type="text" id="nach-ziel" placeholder="z. B. Zwönkau / Baustelle">
+            </div>
+            <div>
+              <label>4. Was wurde gefahren? *</label>
+              <input type="text" id="nach-material" placeholder="z. B. Bagger, Schotter 0/32, Leerfahrt...">
+            </div>
+            <div>
+              <label>5. Wie lange bist du gefahren? (Std.) *</label>
+              <input type="number" id="nach-stunden" value="1.0" step="0.25" min="0.25" max="12">
+            </div>
+            <div>
+              <label>Fahrzeug</label>
+              <select id="nach-fahrzeug">
+                <option value="Tieflader / Maschinentransport">Tieflader / Maschinentransport</option>
+                <option value="3-Achs Volvo">3-Achs Volvo (Abrollkipper)</option>
+                <option value="2-Achser MAN">2-Achser MAN (14 t)</option>
+                <option value="Multicar">Multicar</option>
+              </select>
+            </div>
+            <div>
+              <label>Fahrer</label>
+              <select id="nach-fahrer">
+                <option value="Tilo Keller">Tilo Keller</option>
+                <option value="Philipp Sturm">Philipp Sturm</option>
+                <option value="Frank Geißler">Frank Geißler</option>
+                <option value="Jürgen Gerhardt">Jürgen Gerhardt</option>
+                <option value="Thomas Schreiber">Thomas Schreiber</option>
+                <option value="Sebastian">Sebastian</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" id="btn-nach-senden" class="submit-btn" style="background:#d97706;" onclick="vergesseneTourNachbuchen()">✅ Vergessene Tour &amp; Lieferschein jetzt verbuchen</button>
+        </div>
+
+        <!-- 1. PROJEKT-AUSWAHL (INKL. LAGER / BAUHOF PEGAU) -->
+        <div class="grid">
+          <div class="full">
+            <label>1. Für welches Projekt wird diese Etappe gebucht? *</label>
+            <select id="int-projekt" onchange="aktualisiereZielAusProjekt(); speichereTourEntwurf(); berechneInternLive()">
+              <option value="">⏳ Lade aktive Bauprojekte...</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 2. AKTUELLE ETAPPE (VON -> NACH) -->
+        <div class="etappe-card">
+          <div class="etappe-title">
+            <span>🧭 Aktuelle Etappe (Von → Nach)</span>
+            <button type="button" class="etappe-pegau-btn" onclick="setStartPegau()">🏠 Start = Pegau</button>
+          </div>
+          <div class="grid" style="margin-bottom:0;">
+            <div>
+              <label>Startort (Von)</label>
+              <input type="text" id="int-quelle" value="Bauhof Pegau" oninput="speichereTourEntwurf()">
+            </div>
+            <div>
+              <label>Zielort (Nach)</label>
+              <input type="text" id="int-ziel" value="" oninput="speichereTourEntwurf()" placeholder="Baustelle / Kippstelle / Pegau">
+              <div class="fav-row">
+                <button type="button" class="fav-chip" onclick="setOrt('int-ziel','Bauhof Pegau')">🏠 Zurück nach Pegau</button>
+                <button type="button" class="fav-chip" onclick="setOrt('int-ziel','Kippstelle Backhaus Hennig (Rüssen)')">⛰️ Kippstelle Rüssen</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. WAS WIRD GEFAHREN? (4 GROSSE KACHELN) -->
+        <label>2. Was fährst du auf dieser Etappe?</label>
         <div class="mat-grid-4">
           <button type="button" id="mat-kachel-maschine" onclick="selectKategorie('Maschinentransport', this)" class="kb-mat-btn active">🚜 Maschine / Bagger</button>
           <button type="button" id="mat-kachel-schuett" onclick="selectKategorie('Schotter / Kies / Sand', this)" class="kb-mat-btn">🪨 Schüttgut</button>
           <button type="button" id="mat-kachel-aushub" onclick="selectKategorie('Aushub / Bauschutt', this)" class="kb-mat-btn">♻️ Aushub / Schutt</button>
-          <button type="button" id="mat-kachel-sonst" onclick="selectKategorie('Beton / Asphalt / Material', this)" class="kb-mat-btn">🧱 Beton / Material</button>
+          <button type="button" id="mat-kachel-sonst" onclick="selectKategorie('Leerfahrt / Rückfahrt / Material', this)" class="kb-mat-btn">🔄 Leerfahrt / Material</button>
         </div>
 
         <!-- MENGEN-ZEILE (ERSCHEINT AUTOMATISCH BEI SCHÜTTGUT / AUSHUB) -->
@@ -391,15 +475,8 @@
           </div>
         </div>
 
-        <!-- 3. PROJEKT & FAHRZEUG -->
+        <!-- FAHRZEUG & FAHRER -->
         <div class="grid">
-          <div class="full">
-            <label>3. Für welches Bauprojekt? *</label>
-            <select id="int-projekt" onchange="aktualisiereStreckeAusFahrtTyp(); speichereTourEntwurf(); berechneInternLive()">
-              <option value="">⏳ Lade aktive Bauprojekte...</option>
-            </select>
-          </div>
-
           <div>
             <label>Fahrzeug</label>
             <select id="int-fahrzeug" onchange="speichereTourEntwurf(); berechneInternLive()">
@@ -423,27 +500,13 @@
           </div>
         </div>
 
-        <!-- EINKLAPPBARE DETAILS (NUR WENN MAN MAL WAS SPEZIELLES BRAUCHT) -->
+        <!-- EINKLAPPBARE DETAILS -->
         <details class="opt-box">
-          <summary>⚙️ Details, Strecke, Foto & Bemerkung (optional aufklappen)</summary>
+          <summary>⚙️ Details, genaue Ladung, Foto &amp; Bemerkung (optional)</summary>
           <div class="grid" style="margin-top:8px;">
             <div class="full">
               <label>Genaue Material- / Maschinenbezeichnung</label>
               <input id="int-material" type="text" value="Maschinentransport" oninput="speichereTourEntwurf()" placeholder="z. B. Komatsu Bagger, Schotter 0/32...">
-            </div>
-
-            <div>
-              <label>Startort (Von)</label>
-              <input type="text" id="int-quelle" value="Bauhof Pegau" oninput="speichereTourEntwurf()">
-            </div>
-
-            <div>
-              <label>Zielort (Nach)</label>
-              <input type="text" id="int-ziel" value="" oninput="speichereTourEntwurf()" placeholder="Automatisch Projekt / Deponie">
-              <div class="fav-row">
-                <button type="button" class="fav-chip" onclick="setOrt('int-ziel','Kippstelle Backhaus Hennig (Rüssen)')">⛰️ Kippstelle Rüssen</button>
-                <button type="button" class="fav-chip" onclick="setOrt('int-ziel','Bauhof Pegau')">🏠 Bauhof Pegau</button>
-              </div>
             </div>
 
             <div>
@@ -459,7 +522,7 @@
             </div>
 
             <div>
-              <label>Umlaufzeit (Std.) & Verrechnung</label>
+              <label>Fahrtdauer (Std.) &amp; Verrechnung</label>
               <div style="display:grid; grid-template-columns: 1.3fr 0.7fr; gap:6px;">
                 <select id="int-abrechnung" onchange="berechneInternLive(); speichereTourEntwurf()">
                   <option value="zeit">Nach Zeit (Std.)</option>
@@ -493,10 +556,10 @@
           </div>
         </details>
 
-        <!-- ZIEL / RÜCKKEHR BUTTON -->
+        <!-- ETAPPE BEENDEN & LIEFERSCHEIN ERSTELLEN -->
         <button id="btn-intern" class="tour-end-btn" onclick="tourBeendenUndLieferscheinErstellen()">
-          🏁 TOUR BEENDEN & LIEFERSCHEIN ERSTELLEN
-          <span id="gps-kippen-info" class="tour-status-sub">Erfasst Ankunft & erstellt sofort das Lieferschein-PDF in 05_Belege</span>
+          🏁 ETAPPE BEENDEN &amp; LIEFERSCHEIN ERSTELLEN
+          <span id="gps-kippen-info" class="tour-status-sub">Erfasst Ankunft am Ziel &amp; erstellt sofort den internen Lieferschein</span>
         </button>
       </div>
     </div>
@@ -504,7 +567,10 @@
     <div id="success-wrap" class="success-box hidden">
       <h2>✅ Vorgang erfolgreich verbucht!</h2>
       <p id="success-text" style="font-size:16px; line-height:1.55;"></p>
-      <button class="submit-btn" style="margin-top:16px; max-width:320px;" onclick="location.reload()">➕ Weitere Fahrt / Bestellung erfassen</button>
+      <div style="display:flex; flex-direction:column; gap:10px; max-width:360px; margin:16px auto 0;">
+        <button id="btn-naechste-etappe" class="submit-btn hidden" style="background:#1d4ed8;" onclick="starteNaechsteEtappeDirekt()">➡️ Nächste Etappe ab diesem Ziel starten</button>
+        <button class="submit-btn" onclick="location.reload()">➕ Neue Fahrt / Bestellung erfassen</button>
+      </div>
     </div>
   </div>
 
@@ -517,12 +583,11 @@
     let GEWAEHLTER_CONTAINER = null;
     let SIG_HAS_DRAWN = false;
 
-    let FAHRT_TYP = 'hin';
-    let FUELL_PROZENT = 100;
     let FOTO_DATA_URL = '';
     let GPS_STATE = { laden: null, kippen: null };
     let GEPLANTE_TOUREN = [];
     let AKTIVE_TOUR_EVENT_ID = '';
+    let LETZTER_ZIELORT = '';
 
     const PAUSCHALEN = {
       "1,0 m³": { netto: 150.42, brutto: 179.00 },
@@ -563,37 +628,120 @@
     document.getElementById('wunsch-datum').value = morgen.toISOString().split('T')[0];
 
     // ========================================================================
-    // NEUE 3-TIPP-RUNDFAHRT-LOGIK (SK-INTERN)
+    // ETAPPENWEISE EINZELFAHRTEN (START IN PEGAU -> WEITERKLICKEN ÜBER DEN TAG)
     // ========================================================================
-    function setFahrtTyp(typ) {
-      FAHRT_TYP = typ;
-      document.getElementById('dir-hin').classList.toggle('active', typ === 'hin');
-      document.getElementById('dir-rund').classList.toggle('active', typ === 'rund');
-      document.getElementById('dir-direkt').classList.toggle('active', typ === 'direkt');
-      aktualisiereStreckeAusFahrtTyp();
+    function setStartPegau() {
+      document.getElementById('int-quelle').value = 'Bauhof Pegau';
       speichereTourEntwurf();
     }
 
-    function aktualisiereStreckeAusFahrtTyp() {
+    function aktualisiereZielAusProjekt() {
       const pVal = document.getElementById('int-projekt').value;
-      const pName = pVal.indexOf('||') !== -1 ? pVal.split('||')[1] : (pVal || 'Baustelle');
-      const qFeld = document.getElementById('int-quelle');
+      const pName = pVal.indexOf('||') !== -1 ? pVal.split('||')[1] : pVal;
       const zFeld = document.getElementById('int-ziel');
-      const endInfo = document.getElementById('gps-kippen-info');
-
-      if (FAHRT_TYP === 'hin') {
-        qFeld.value = 'Bauhof Pegau';
+      if (pName && (!zFeld.value || zFeld.value === 'Baustelle')) {
         zFeld.value = pName;
-        endInfo.innerText = 'Tippen bei Ankunft auf Baustelle → erstellt Lieferschein in 05_Belege';
-      } else if (FAHRT_TYP === 'rund') {
-        qFeld.value = 'Bauhof Pegau';
-        zFeld.value = pName + ' ⇄ Bauhof Pegau (Rundfahrt)';
-        endInfo.innerText = 'Tippen bei Rückkehr in Pegau → bucht komplette Rundfahrt auf ' + pName;
-      } else {
-        qFeld.value = pName;
-        if (!zFeld.value || zFeld.value.indexOf('Rundfahrt') !== -1) zFeld.value = 'Kippstelle / Zielort';
-        endInfo.innerText = 'Tippen am Zielort → erstellt Lieferschein in 05_Belege';
       }
+    }
+
+    function uebernehmeZeitKorrektur(val) {
+      const num = parseFloat(val);
+      if (!isNaN(num) && num >= 0.25) {
+        document.getElementById('int-stunden').value = num.toFixed(2);
+        berechneInternLive();
+      }
+    }
+
+    function toggleNachtragBox(oeffnen) {
+      const box = document.getElementById('nachtrag-box');
+      if (oeffnen) {
+        box.classList.remove('hidden');
+        document.getElementById('nach-projekt').innerHTML = document.getElementById('int-projekt').innerHTML;
+        document.getElementById('nach-projekt').value = document.getElementById('int-projekt').value;
+        document.getElementById('nach-fahrzeug').value = document.getElementById('int-fahrzeug').value;
+        document.getElementById('nach-fahrer').value = document.getElementById('int-fahrer').value;
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    function vergesseneTourNachbuchen() {
+      const ziel = document.getElementById('nach-ziel').value.trim();
+      const material = document.getElementById('nach-material').value.trim();
+      const stunden = parseFloat(document.getElementById('nach-stunden').value);
+
+      if (!ziel || !material || isNaN(stunden) || stunden <= 0) {
+        alert('Bitte Zielort, Ladung und Fahrtdauer (Stunden) ausfüllen.');
+        return;
+      }
+
+      const projVal = document.getElementById('nach-projekt').value;
+      let projektFolderId = '';
+      let projektName = 'Lager / Bauhof Pegau';
+      if (projVal && projVal.indexOf('||') !== -1) {
+        const parts = projVal.split('||');
+        projektFolderId = parts[0];
+        projektName = parts[1];
+      }
+
+      const quelle = document.getElementById('nach-quelle').value.trim() || 'Bauhof Pegau';
+      const fahrzeug = document.getElementById('nach-fahrzeug').value;
+      const fahrer = document.getElementById('nach-fahrer').value;
+
+      const btn = document.getElementById('btn-nach-senden');
+      btn.disabled = true;
+      btn.innerText = '⏳ Lieferschein wird nachgebucht...';
+
+      const payload = {
+        action: 'intern_nachbuchen',
+        istNachbuchung: true,
+        projektFolderId: projektFolderId,
+        projektName: projektName,
+        fahrzeug: fahrzeug,
+        containerGroesse: 'Tieflader / Pritsche',
+        quelle: quelle,
+        ziel: ziel,
+        material: material,
+        menge: '1 Fuhre (' + material + ')',
+        fahrer: fahrer,
+        bemerkung: 'Nachträglich gebucht (' + stunden.toFixed(2).replace('.', ',') + ' Std.)',
+        abrechnungsArt: 'zeit',
+        umlaufStunden: stunden.toFixed(2)
+      };
+
+      sendeAnBackend(payload)
+        .then(res => {
+          if (!res || !res.ok) throw new Error((res && res.error) || 'Unbekannter Fehler');
+          LETZTER_ZIELORT = ziel;
+          document.getElementById('form-wrap').classList.add('hidden');
+          document.getElementById('success-wrap').classList.remove('hidden');
+          document.getElementById('btn-naechste-etappe').classList.remove('hidden');
+          document.getElementById('success-text').innerHTML =
+            'Vergessene Tour nachgebucht! Lieferschein <b>' + res.boxId + '</b> wurde erstellt.<br>' +
+            'Projekt: <b>' + res.projektName + '</b><br>' +
+            'Strecke: <b>' + quelle + ' → ' + ziel + '</b> (' + stunden.toFixed(2).replace('.', ',') + ' Std.)<br>' +
+            'Ladung: <b>' + material + '</b><br><br>' +
+            'Das Lieferschein-PDF liegt jetzt in <b>05_Belege</b>.';
+        })
+        .catch(err => {
+          alert('Fehler beim Nachbuchen: ' + err.message);
+          btn.disabled = false;
+          btn.innerText = '✅ Vergessene Tour & Lieferschein jetzt verbuchen';
+        });
+    }
+
+    function starteNaechsteEtappeDirekt() {
+      document.getElementById('success-wrap').classList.add('hidden');
+      document.getElementById('form-wrap').classList.remove('hidden');
+      setModus('intern');
+      if (LETZTER_ZIELORT) {
+        document.getElementById('int-quelle').value = LETZTER_ZIELORT;
+        document.getElementById('int-ziel').value = '';
+      }
+      const btnEnd = document.getElementById('btn-intern');
+      btnEnd.disabled = false;
+      document.getElementById('gps-kippen-info').innerText = 'Erfasst Ankunft am Ziel & erstellt sofort den internen Lieferschein';
+      tourStartenLaden();
     }
 
     function selectKategorie(matName, btnEl) {
@@ -602,14 +750,16 @@
       if (btnEl) btnEl.classList.add('active');
 
       const mengeWrap = document.getElementById('einfach-menge-wrap');
-      if (matName === 'Maschinentransport') {
+      if (matName === 'Maschinentransport' || matName === 'Leerfahrt / Rückfahrt / Material') {
         mengeWrap.classList.add('hidden');
         mengeWrap.style.display = 'none';
-        document.getElementById('int-fahrzeug').value = 'Tieflader / Maschinentransport';
-        document.getElementById('int-container').value = 'Tieflader / Pritsche';
+        if (matName === 'Maschinentransport') {
+          document.getElementById('int-fahrzeug').value = 'Tieflader / Maschinentransport';
+          document.getElementById('int-container').value = 'Tieflader / Pritsche';
+        }
         document.getElementById('kb-einheit').value = 'Stk';
         document.getElementById('kb-menge').value = '1';
-        document.getElementById('int-menge').value = '1 Stk (Maschinentransport)';
+        document.getElementById('int-menge').value = '1 Fuhre (' + matName + ')';
       } else {
         mengeWrap.classList.remove('hidden');
         mengeWrap.style.display = 'grid';
@@ -818,26 +968,27 @@
 
       if (GPS_STATE.laden) {
         btnStart.classList.add('aktiv');
-        btnStart.childNodes[0].textContent = '🔵 FAHRT LÄUFT SEIT ' + GPS_STATE.laden.zeit + ' UHR ';
-        infoEl.innerText = 'Start erfasst · unten mit „Tour beenden“ abschließen';
+        btnStart.childNodes[0].textContent = '🔵 ETAPPE LÄUFT SEIT ' + GPS_STATE.laden.zeit + ' UHR ';
+        infoEl.innerText = 'Start erfasst · unten bei Ankunft „Etappe beenden“ tippen';
         banner.classList.remove('hidden');
-        const pVal = document.getElementById('int-projekt').value;
-        const pName = pVal.indexOf('||') !== -1 ? pVal.split('||')[1] : (pVal || 'Baustelle');
-        const typTxt = FAHRT_TYP === 'rund' ? 'Rundfahrt Pegau ⇄ ' + pName : (FAHRT_TYP === 'hin' ? 'Hin-Fahrt → ' + pName : pName);
-        details.innerHTML = 'Start: <b>' + GPS_STATE.laden.zeit + ' Uhr</b> · <b>' + typTxt + '</b><br>' +
-                            document.getElementById('int-material').value + ' (' + document.getElementById('int-fahrzeug').value + ')';
+
+        const quelle = document.getElementById('int-quelle').value.trim() || 'Bauhof Pegau';
+        const ziel = document.getElementById('int-ziel').value.trim() || 'Zielort';
+        const diffStd = Math.max(0.25, Math.round(((Date.now() - GPS_STATE.laden.ts) / 3600000) * 4) / 4);
+        details.innerHTML = 'Start: <b>' + GPS_STATE.laden.zeit + ' Uhr</b> (bisher ca. ' + diffStd.toFixed(2).replace('.', ',') + ' Std.)<br>' +
+                            'Strecke: <b>' + quelle + ' → ' + ziel + '</b> · ' + document.getElementById('int-material').value;
       } else {
         btnStart.classList.remove('aktiv');
-        btnStart.childNodes[0].textContent = '🟢 FAHRT STARTEN (JETZT LOSFAHREN) ';
-        infoEl.innerText = 'Erfasst Start-Uhrzeit & GPS beim Losfahren';
+        btnStart.childNodes[0].textContent = '🟢 ETAPPE STARTEN (JETZT LOSFAHREN) ';
+        infoEl.innerText = 'Startet in Pegau (oder ab letztem Ziel) & erfasst GPS';
         banner.classList.add('hidden');
+        document.getElementById('korrektur-stunden').value = '';
       }
     }
 
     function speichereTourEntwurf() {
       try {
         const entwurf = {
-          fahrtTyp: FAHRT_TYP,
           gpsLaden: GPS_STATE.laden,
           tourEventId: AKTIVE_TOUR_EVENT_ID,
           projekt: document.getElementById('int-projekt').value,
@@ -854,17 +1005,16 @@
           fahrer: document.getElementById('int-fahrer').value,
           bemerkung: document.getElementById('int-bemerkung').value
         };
-        localStorage.setItem('kalle_box_tour_v32', JSON.stringify(entwurf));
+        localStorage.setItem('kalle_box_tour_v33', JSON.stringify(entwurf));
       } catch (e) {}
       aktualisiereTourBanner();
     }
 
     function ladeTourEntwurf() {
       try {
-        const raw = localStorage.getItem('kalle_box_tour_v32');
+        const raw = localStorage.getItem('kalle_box_tour_v33');
         if (!raw) return;
         const d = JSON.parse(raw);
-        if (d.fahrtTyp) setFahrtTyp(d.fahrtTyp);
         if (d.gpsLaden) GPS_STATE.laden = d.gpsLaden;
         if (d.tourEventId) AKTIVE_TOUR_EVENT_ID = d.tourEventId;
         if (d.fahrzeug) document.getElementById('int-fahrzeug').value = d.fahrzeug;
@@ -890,10 +1040,10 @@
       GPS_STATE = { laden: null, kippen: null };
       AKTIVE_TOUR_EVENT_ID = '';
       try {
-        const raw = JSON.parse(localStorage.getItem('kalle_box_tour_v32') || '{}');
+        const raw = JSON.parse(localStorage.getItem('kalle_box_tour_v33') || '{}');
         delete raw.gpsLaden;
         delete raw.tourEventId;
-        localStorage.setItem('kalle_box_tour_v32', JSON.stringify(raw));
+        localStorage.setItem('kalle_box_tour_v33', JSON.stringify(raw));
       } catch (e) {}
       aktualisiereTourBanner();
     }
@@ -912,10 +1062,9 @@
             sel.appendChild(opt);
           });
           try {
-            const saved = JSON.parse(localStorage.getItem('kalle_box_tour_v32') || '{}');
+            const saved = JSON.parse(localStorage.getItem('kalle_box_tour_v33') || '{}');
             if (saved.projekt) sel.value = saved.projekt;
           } catch (e) {}
-          aktualisiereStreckeAusFahrtTyp();
           aktualisiereTourBanner();
         })
         .catch(() => {
@@ -964,7 +1113,7 @@
           }
         }
       }
-      aktualisiereStreckeAusFahrtTyp();
+      aktualisiereZielAusProjekt();
       berechneInternLive();
       speichereTourEntwurf();
     }
@@ -978,7 +1127,6 @@
 
       const fertigStart = (coordsStr) => {
         GPS_STATE.laden = { ts: jetzt.getTime(), zeit: zeitStr, coords: coordsStr };
-        aktualisiereStreckeAusFahrtTyp();
         speichereTourEntwurf();
       };
 
@@ -1197,7 +1345,11 @@
       const absendenMitZielGps = (zielCoordsStr) => {
         GPS_STATE.kippen = { ts: jetzt.getTime(), zeit: zeitKippenStr, coords: zielCoordsStr };
 
-        if (GPS_STATE.laden && GPS_STATE.kippen.ts >= GPS_STATE.laden.ts) {
+        const korrekturVal = parseFloat(document.getElementById('korrektur-stunden').value);
+        if (!isNaN(korrekturVal) && korrekturVal >= 0.25) {
+          document.getElementById('int-stunden').value = korrekturVal.toFixed(2);
+          berechneInternLive();
+        } else if (GPS_STATE.laden && GPS_STATE.kippen.ts >= GPS_STATE.laden.ts) {
           const diffH = Math.max(0.25, Math.round(((GPS_STATE.kippen.ts - GPS_STATE.laden.ts) / 3600000) * 4) / 4);
           document.getElementById('int-stunden').value = diffH.toFixed(2);
           berechneInternLive();
@@ -1205,31 +1357,32 @@
 
         const projVal = document.getElementById('int-projekt').value;
         let projektFolderId = '';
-        let projektName = 'Bauhof / Allgemein';
+        let projektName = 'Lager / Bauhof Pegau';
         if (projVal && projVal.indexOf('||') !== -1) {
           const parts = projVal.split('||');
           projektFolderId = parts[0];
           projektName = parts[1];
         }
 
-        const quelleInput = document.getElementById('int-quelle').value.trim();
-        const zielInput = document.getElementById('int-ziel').value.trim();
-        const fahrtTypText = FAHRT_TYP === 'rund' ? 'Rundfahrt (Pegau → Baustelle → Pegau)' : (FAHRT_TYP === 'hin' ? 'Hin-Fahrt' : 'Direktfahrt');
+        const quelleInput = document.getElementById('int-quelle').value.trim() || 'Bauhof Pegau';
+        const zielInput = document.getElementById('int-ziel').value.trim() || projektName;
+        LETZTER_ZIELORT = zielInput;
 
         const payload = {
           action: 'intern_transport',
-          fahrtTyp: FAHRT_TYP,
+          fahrtTyp: 'etappe',
+          istNachbuchung: (!isNaN(korrekturVal) && korrekturVal >= 0.25),
           tourEventId: AKTIVE_TOUR_EVENT_ID,
           projektFolderId: projektFolderId,
           projektName: projektName,
           fahrzeug: document.getElementById('int-fahrzeug').value,
           containerGroesse: document.getElementById('int-container').value,
-          quelle: quelleInput || 'Bauhof Pegau',
-          ziel: zielInput || (FAHRT_TYP === 'rund' ? (projektName + ' ⇄ Bauhof Pegau') : projektName),
+          quelle: quelleInput,
+          ziel: zielInput,
           material: material,
           menge: menge || ('1 Fuhre (' + material + ')'),
           fahrer: document.getElementById('int-fahrer').value,
-          bemerkung: (fahrtTypText + (document.getElementById('int-bemerkung').value.trim() ? (' | ' + document.getElementById('int-bemerkung').value.trim()) : '')),
+          bemerkung: ('Etappenfahrt: ' + quelleInput + ' → ' + zielInput + (document.getElementById('int-bemerkung').value.trim() ? (' | ' + document.getElementById('int-bemerkung').value.trim()) : '')),
           gpsLaden: GPS_STATE.laden ? GPS_STATE.laden.coords : '',
           zeitLaden: GPS_STATE.laden ? GPS_STATE.laden.zeit : '',
           gpsKippen: zielCoordsStr,
@@ -1245,17 +1398,19 @@
             tourZuruecksetzen();
             document.getElementById('form-wrap').classList.add('hidden');
             document.getElementById('success-wrap').classList.remove('hidden');
+            document.getElementById('btn-naechste-etappe').classList.remove('hidden');
             document.getElementById('success-text').innerHTML =
-              'Tour abgeschlossen! Lieferschein <b>' + res.boxId + '</b> wurde erstellt.<br>' +
+              'Etappe abgeschlossen! Lieferschein <b>' + res.boxId + '</b> wurde erstellt.<br>' +
               'Projekt: <b>' + res.projektName + '</b><br>' +
-              'Fahrt: <b>' + fahrtTypText + '</b> · <b>' + (menge || material) + '</b><br>' +
+              'Strecke: <b>' + quelleInput + ' → ' + zielInput + '</b><br>' +
+              'Ladung: <b>' + (menge || material) + '</b><br>' +
               'Verrechnung: <b>' + (res.abrechnungsInfo || '') + '</b><br><br>' +
               'Das Lieferschein-PDF liegt jetzt unter <b>05_Belege</b> und steht im Bautagebuch.';
           })
           .catch(err => {
             alert('Fehler: ' + err.message);
             btn.disabled = false;
-            infoEl.innerText = 'Erfasst Ankunft & erstellt sofort das Lieferschein-PDF in 05_Belege';
+            infoEl.innerText = 'Erfasst Ankunft am Ziel & erstellt sofort den internen Lieferschein';
           });
       };
 
